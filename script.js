@@ -9,8 +9,27 @@ const CONFIG = {
   // Endereço que recebe as confirmações (Google Apps Script, Formspree...).
   // Enquanto estiver vazio, o formulário avisa que a confirmação abre em breve.
   rsvpEndpoint: "",
-  // Link da lista de presentes. Vazio = aparece "em breve".
-  giftsUrl: ""
+  // Link de uma lista externa (opcional). Vazio = não aparece.
+  giftsUrl: "",
+  // Lista de presentes do site. Para ativar o botão de cada presente,
+  // cole o link de pagamento (Asaas) em "url". Vazio = aparece "em breve".
+  gifts: [
+    { nome: "Flores para alegrar a nossa casa", valor: 179, url: "" },
+    { nome: "Suplementos para os treinos dos noivos", valor: 239, url: "" },
+    { nome: "Cafés especiais para a noiva acordar feliz", valor: 310, url: "" },
+    { nome: "Par de óculos para a noiva fazer a sua primeira maratona aquática", valor: 888, url: "" },
+    { nome: "Inscrição para o noivo fazer o seu primeiro Ironman", valor: 4110, url: "" },
+    { nome: "Jantar romântico à luz de velas", valor: 649, url: "" },
+    { nome: "Uma garrafa de vinho para abrir com 1 ano de casados", valor: 1500, url: "" },
+    { nome: "Um par de tênis para o noivo correr mais rápido", valor: 759, url: "" },
+    { nome: "Recovery pós-prova para os noivos", valor: 575, url: "" },
+    { nome: "Um mês de assessoria para a noiva voltar a treinar", valor: 480, url: "" },
+    { nome: "Nosso primeiro jantar de aniversário de casamento", valor: 1125, url: "" },
+    { nome: "Uma camisa nova do Palmeiras para o noivo", valor: 395, url: "" },
+    { nome: "Um passeio surpresa na lua de mel", valor: 2250, url: "" },
+    { nome: "Uma escapada romântica no primeiro ano de casamento", valor: 3499, url: "" },
+    { nome: "Um empurrãozinho para o noivo comprar uma bicicleta nova", valor: 10000, url: "" }
+  ]
 };
 
 const VIEWS = ["inicio", "historia", "manual", "guia", "presenca"];
@@ -311,6 +330,8 @@ checkPhotos(document);
 /* ---------- Guia: o carrinho na estrada ---------- */
 const trip = (function () {
   const box = $("#trip"), road = $(".road", box), car = $("#car"), stops = $$("[data-stop]", box);
+  // Sem o carrinho: as paradas acendem uma a uma, no mesmo ritmo
+  const noCar = { style: {}, classList: { toggle() {} } };
   let pos = [], vertical = false, raf = 0, running = false, t0 = 0;
   const DRIVE = 1700, PAUSE = 1100, END = 2200;
   const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -329,6 +350,7 @@ const trip = (function () {
     return true;
   }
   function place(p) {
+    if (!car) return;
     if (vertical) { car.style.top = p + "px"; car.style.left = ""; }
     else { car.style.left = p + "px"; car.style.top = ""; }
   }
@@ -341,7 +363,7 @@ const trip = (function () {
     if (!running) return;
     let e = (now - t0) % cycle();
     let i = 0;
-    car.classList.toggle("is-hidden", e > cycle() - 500 || e < 120);
+    (car || noCar).classList.toggle("is-hidden", e > cycle() - 500 || e < 120);
     if (e < PAUSE) { place(pos[0]); here(0); }
     else {
       e -= PAUSE;
@@ -394,8 +416,20 @@ const trip = (function () {
     }
   });
   const gifts = $("#giftsLink");
-  if (CONFIG.giftsUrl) gifts.href = CONFIG.giftsUrl;
-  else { gifts.removeAttribute("href"); gifts.innerHTML = "Lista de presentes em breve"; }
+  if (CONFIG.giftsUrl) { gifts.href = CONFIG.giftsUrl; $("#giftsMore").hidden = false; }
+
+  // Lista de presentes
+  const list = $("#giftList");
+  const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  list.innerHTML = CONFIG.gifts.map((g, i) => `
+    <li class="gift rv" style="--i:${i % 3}">
+      <p class="gift__name">${esc(g.nome)}</p>
+      <p class="gift__price">${brl(g.valor)}</p>
+      ${g.url
+        ? `<a class="gift__btn" href="${esc(g.url)}" target="_blank" rel="noopener">Presentear</a>`
+        : `<span class="gift__btn is-soon">Em breve</span>`}
+    </li>`).join("");
 })();
 
 /* ---------- Início ---------- */
