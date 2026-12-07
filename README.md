@@ -15,8 +15,12 @@ Site estático (HTML, CSS e JavaScript) para o GitHub Pages.
 
 ## Editar
 - Confirmação: no topo do script.js (rsvpEndpoint).
-- Lista de presentes: no topo do script.js (gifts). Cada presente tem nome, valor e url;
-  cole o link de pagamento do Asaas em "url" para o botão Presentear aparecer.
+- Lista de presentes: no topo do script.js.
+  - pix: chave, nome e cidade do titular. Com isso preenchido, o site gera sozinho o QR Code
+    e o Pix copia e cola com o valor exato de cada presente (sem taxa, cai direto na conta).
+  - gifts: nome, valor e url de cada presente. Em "url" vai o link de pagamento do Asaas
+    (cartão em até 12x). cartaoLivre é o link do Asaas com valor em aberto.
+  - Sem Pix e sem link, o presente aparece como "Em breve".
 - Trocar ilustração de traje: substitua o arquivo em assets/trajes/ com o mesmo nome
   (fundo de papel claro; o site funde o papel com o fundo).
 - Cores: no início do style.css (:root).

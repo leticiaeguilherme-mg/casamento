@@ -1069,3 +1069,28 @@ a.gift__btn:hover, a.gift__btn:focus-visible { background: var(--on-dark); color
 .gift__btn.is-soon { opacity: .6; border-style: dashed; }
 @media (max-width: 900px) { .giftlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .giftlist { grid-template-columns: 1fr; } }
+
+/* v17 · Presentear: Pix gerado no site e cartão pelo Asaas */
+button.gift__btn { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; background: transparent; cursor: pointer; }
+button.gift__btn:hover, button.gift__btn:focus-visible { background: var(--on-dark); color: var(--sage); }
+.gift--free { border-style: dashed; }
+.giftsband__note { margin-top: 26px; font-style: italic; font-size: 17px; }
+.gd { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); background: rgba(25, 29, 15, .72); opacity: 0; transition: opacity .3s; overflow-y: auto; }
+.gd.is-open { opacity: 1; }
+.gd__card { position: relative; width: min(100%, 440px); background: #F7F5EE; padding: 34px 28px 28px; text-align: center; display: grid; justify-items: center; gap: 10px; transform: translateY(12px); transition: transform .4s var(--ease-out, ease); }
+.gd.is-open .gd__card { transform: none; }
+.gd__close { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 32px; line-height: 1; color: var(--olive); cursor: pointer; }
+.gd__name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.gd__price { margin: 0; font-family: var(--script); font-size: 40px; line-height: 1.1; color: var(--olive); }
+.gd__pix { display: grid; justify-items: center; gap: 10px; width: 100%; }
+.gd__pix[hidden] { display: none; }
+.gd__qr { padding: 10px; background: #fff; box-shadow: 0 0 0 1px var(--line-strong); }
+.gd__qr img, .gd__qr canvas { display: block; width: 200px; height: 200px; }
+.gd__hint { margin: 0; font-size: 16px; color: var(--muted); }
+.gd__codewrap { display: grid; gap: 4px; width: 100%; text-align: left; }
+.gd__codewrap textarea { width: 100%; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: rgba(188, 184, 147, .14); border: 0; border-bottom: 1px solid var(--line-strong); padding: 8px; resize: none; word-break: break-all; }
+.gd__btn { display: inline-block; width: 100%; padding: 13px 18px; border: 1px solid var(--forest); background: var(--forest); color: var(--on-dark); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.gd__btn--ghost { background: transparent; color: var(--forest); }
+.gd__btn[hidden] { display: none; }
+.gd__thanks { margin: 4px 0 0; font-style: italic; font-size: 17px; color: var(--olive); }
+.gd[hidden] { display: none; }

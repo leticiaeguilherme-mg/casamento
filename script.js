@@ -11,8 +11,14 @@ const CONFIG = {
   rsvpEndpoint: "",
   // Link de uma lista externa (opcional). Vazio = não aparece.
   giftsUrl: "",
-  // Lista de presentes do site. Para ativar o botão de cada presente,
-  // cole o link de pagamento (Asaas) em "url". Vazio = aparece "em breve".
+  // ---------- LISTA DE PRESENTES ----------
+  // Pix: o site gera o QR Code e o "copia e cola" com o valor exato de cada
+  // presente. O dinheiro cai direto na conta da chave, sem taxa.
+  // Preencha os três campos (nome e cidade sem acento, como no banco).
+  pix: { chave: "", nome: "", cidade: "" },
+  // Cartão: link de pagamento do Asaas de cada presente vai em "url".
+  // cartaoLivre = link do Asaas com valor em aberto (para "Outro valor").
+  cartaoLivre: "",
   gifts: [
     { nome: "Flores para alegrar a nossa casa", valor: 179, url: "" },
     { nome: "Suplementos para os treinos dos noivos", valor: 239, url: "" },
@@ -418,18 +424,81 @@ const trip = (function () {
   const gifts = $("#giftsLink");
   if (CONFIG.giftsUrl) { gifts.href = CONFIG.giftsUrl; $("#giftsMore").hidden = false; }
 
-  // Lista de presentes
+  // Lista de presentes (Pix gerado no site + cartão pelo link do Asaas)
   const list = $("#giftList");
   const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  list.innerHTML = CONFIG.gifts.map((g, i) => `
-    <li class="gift rv" style="--i:${i % 3}">
+  const P = CONFIG.pix || {};
+  const pixOn = !!(P.chave && P.nome && P.cidade);
+  const items = CONFIG.gifts.concat([{ nome: "Outro valor, do jeito que o coração mandar", valor: 0, url: CONFIG.cartaoLivre, livre: true }]);
+  list.innerHTML = items.map((g, i) => {
+    const on = pixOn || g.url;
+    return `
+    <li class="gift rv${g.livre ? " gift--free" : ""}" style="--i:${i % 3}">
       <p class="gift__name">${esc(g.nome)}</p>
-      <p class="gift__price">${brl(g.valor)}</p>
-      ${g.url
-        ? `<a class="gift__btn" href="${esc(g.url)}" target="_blank" rel="noopener">Presentear</a>`
-        : `<span class="gift__btn is-soon">Em breve</span>`}
-    </li>`).join("");
+      <p class="gift__price">${g.livre ? "Valor livre" : brl(g.valor)}</p>
+      ${on ? `<button type="button" class="gift__btn" data-gift="${i}">Presentear</button>` : `<span class="gift__btn is-soon">Em breve</span>`}
+    </li>`;
+  }).join("");
+
+  // Pix "copia e cola" (padrão BR Code do Banco Central)
+  const clean = (t, n) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 .\-@+]/g, "").trim().slice(0, n);
+  const f = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  function crc16(str) {
+    let c = 0xffff;
+    for (let i = 0; i < str.length; i++) {
+      c ^= str.charCodeAt(i) << 8;
+      for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff;
+    }
+    return c.toString(16).toUpperCase().padStart(4, "0");
+  }
+  function pixCode(valor, txid) {
+    const body = f("00", "01") +
+      f("26", f("00", "br.gov.bcb.pix") + f("01", P.chave.trim())) +
+      f("52", "0000") + f("53", "986") +
+      (valor ? f("54", valor.toFixed(2)) : "") +
+      f("58", "BR") + f("59", clean(P.nome, 25)) + f("60", clean(P.cidade, 15)) +
+      f("62", f("05", txid)) + "6304";
+    return body + crc16(body);
+  }
+
+  // Janela do presente
+  const dlg = $("#giftDialog");
+  if (!dlg) return;
+  const qrBox = $("#gdQr"), codeBox = $("#gdCode"), copyBtn = $("#gdCopy"), card = $("#gdCard"), pixPart = $("#gdPix");
+  function openGift(i) {
+    const g = items[i];
+    $("#gdName").textContent = g.nome;
+    $("#gdPrice").textContent = g.livre ? "Você escolhe o valor" : brl(g.valor);
+    pixPart.hidden = !pixOn;
+    if (pixOn) {
+      const code = pixCode(g.livre ? 0 : g.valor, "LG" + String(i + 1).padStart(2, "0"));
+      codeBox.value = code;
+      qrBox.innerHTML = "";
+      if (window.QRCode) new QRCode(qrBox, { text: code, width: 220, height: 220, colorDark: "#2A2613", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      $("#gdPixHint").textContent = g.livre ? "Abra o app do banco, escaneie o código e digite o valor que quiser." : "Abra o app do banco e escaneie o código. O valor já vem preenchido.";
+    }
+    card.hidden = !g.url;
+    if (g.url) card.href = g.url;
+    copyBtn.textContent = "Copiar código Pix";
+    dlg.hidden = false;
+    document.body.classList.add("is-locked");
+    requestAnimationFrame(() => dlg.classList.add("is-open"));
+    $(".gd__close", dlg).focus();
+  }
+  function closeGift() {
+    dlg.classList.remove("is-open");
+    document.body.classList.remove("is-locked");
+    setTimeout(() => (dlg.hidden = true), 300);
+  }
+  list.addEventListener("click", (e) => { const b = e.target.closest("[data-gift]"); if (b) openGift(+b.dataset.gift); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".gd__close")) closeGift(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dlg.hidden) closeGift(); });
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(codeBox.value); }
+    catch { codeBox.select(); document.execCommand && document.execCommand("copy"); }
+    copyBtn.textContent = "Código copiado!";
+  });
 })();
 
 /* ---------- Início ---------- */

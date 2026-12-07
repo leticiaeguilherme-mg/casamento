@@ -625,6 +625,7 @@
       <h2 class="title title--light rv" style="--i:1">Com carinho</h2>
       <p class="giftsband__text rv" style="--i:2">A sua presença é o nosso maior presente. Para quem quiser nos presentear, escolhemos alguns mimos para a nossa nova vida a dois.</p>
       <ul class="giftlist" id="giftList"></ul>
+      <p class="giftsband__note rv">Pix sem taxa, direto para os noivos, ou cartão de crédito em até 12x.</p>
       <p class="gifts rv" style="--i:3" id="giftsMore" hidden><a id="giftsLink" class="more more--light" href="#" target="_blank" rel="noopener">Lista de presentes</a></p>
     </div>
   </section>
@@ -644,6 +645,25 @@
   </div>
 </footer>
 
+<!-- Presente: Pix e cartão -->
+<div class="gd" id="giftDialog" role="dialog" aria-modal="true" aria-labelledby="gdName" hidden>
+  <div class="gd__card lace">
+    <button type="button" class="gd__close" aria-label="Fechar">&times;</button>
+    <p class="label">Presente</p>
+    <h2 class="gd__name" id="gdName"></h2>
+    <p class="gd__price" id="gdPrice"></p>
+    <div class="gd__pix" id="gdPix">
+      <div class="gd__qr" id="gdQr" aria-label="QR Code Pix"></div>
+      <p class="gd__hint" id="gdPixHint"></p>
+      <label class="gd__codewrap"><span class="label">Pix copia e cola</span><textarea id="gdCode" rows="3" readonly></textarea></label>
+      <button type="button" class="gd__btn" id="gdCopy">Copiar código Pix</button>
+    </div>
+    <a class="gd__btn gd__btn--ghost" id="gdCard" href="#" target="_blank" rel="noopener" hidden>Pagar no cartão, em até 12x</a>
+    <p class="gd__thanks">Obrigado pelo carinho!</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
