@@ -1182,3 +1182,27 @@ a.gift__btn { cursor: pointer; }
   .nav__links a { font-family: var(--serif) !important; font-size: 15px !important; font-weight: 600; letter-spacing: .3em !important; text-transform: uppercase !important; line-height: 1.4; }
   .nav__links { gap: 30px; }
 }
+
+/* v20 · Fotos clicáveis (ampliar) e rodapé com foto do casal */
+.album__strip img, .noivado img, .chapter__photo img { cursor: zoom-in; }
+.album__strip img:focus-visible, .noivado img:focus-visible, .chapter__photo img:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+body.is-locked { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 2000; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: max(16px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background: rgba(16, 14, 10, .94); opacity: 0; transition: opacity .3s; }
+.lb[hidden] { display: none; }
+.lb.is-open { opacity: 1; }
+.lb__fig { margin: 0; display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.lb__fig img { display: block; max-width: 100%; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); width: auto; height: auto; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.lb__fig figcaption { font-size: 12px; letter-spacing: .3em; color: rgba(241, 238, 228, .7); min-height: 1em; }
+.lb__close { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); z-index: 2; width: 48px; height: 48px; border: 0; background: none; color: #F1EEE4; font-size: 40px; line-height: 1; cursor: pointer; }
+.lb__nav { width: 48px; height: 64px; border: 0; background: none; color: #F1EEE4; font-size: 54px; line-height: 1; cursor: pointer; opacity: .8; }
+.lb__nav:hover, .lb__close:hover { opacity: 1; }
+.lb--single .lb__nav { visibility: hidden; }
+@media (max-width: 560px) {
+  .lb { grid-template-columns: minmax(0, 1fr); }
+  .lb__nav { position: absolute; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: 64px; height: 56px; font-size: 44px; }
+  .lb__nav--prev { left: 12px; } .lb__nav--next { right: 12px; }
+  .lb__fig img { max-height: calc(100dvh - 150px); }
+}
+
+footer.footer { background-image: linear-gradient(180deg, rgba(20, 16, 12, .72), rgba(20, 16, 12, .6) 45%, rgba(20, 16, 12, .8)), url("assets/fotos/rodape.jpg"); background-size: cover; background-position: center, 38% 16%; padding-block: clamp(90px, 10vw, 130px) 56px; }
+@media (max-width: 720px) { footer.footer { background-position: center, 30% 40%; } }

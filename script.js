@@ -508,3 +508,64 @@ const trip = (function () {
 
 /* ---------- Início ---------- */
 showView(viewFromHash());
+
+
+/* ---------- Fotos do casal: clicar para ampliar ---------- */
+(function lightbox() {
+  const lb = document.getElementById("lightbox");
+  if (!lb) return;
+  const img = document.getElementById("lbImg"), count = document.getElementById("lbCount");
+  const SEL = ".album__strip img, .noivado img, .chapter__photo img";
+  let list = [], idx = 0, lastFocus = null, x0 = null;
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    const src = list[idx];
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt || "";
+    count.textContent = list.length > 1 ? (idx + 1) + " / " + list.length : "";
+    lb.classList.toggle("lb--single", list.length < 2);
+  }
+  function open(el) {
+    const group = el.closest(".album__strip, .noivado, .chapters") || el.parentElement;
+    list = [...group.querySelectorAll("img")].filter((i) => i.offsetParent);
+    if (!list.length) list = [el];
+    lastFocus = document.activeElement;
+    show(list.indexOf(el));
+    lb.hidden = false;
+    document.body.classList.add("is-locked");
+    requestAnimationFrame(() => lb.classList.add("is-open"));
+    lb.querySelector(".lb__close").focus();
+  }
+  function close() {
+    lb.classList.remove("is-open");
+    document.body.classList.remove("is-locked");
+    setTimeout(() => { lb.hidden = true; img.removeAttribute("src"); }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll(SEL).forEach((el) => {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", "Ampliar foto" + (el.alt ? ": " + el.alt : ""));
+  });
+  document.addEventListener("click", (e) => { const el = e.target.closest(SEL); if (el) open(el); });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(SEL)) { e.preventDefault(); open(e.target); }
+      return;
+    }
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "ArrowLeft") show(idx - 1);
+  });
+  lb.addEventListener("click", (e) => {
+    if (e.target.closest(".lb__close") || e.target === lb) return close();
+    if (e.target.closest(".lb__nav--prev")) return show(idx - 1);
+    if (e.target.closest(".lb__nav--next")) return show(idx + 1);
+  });
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
