@@ -1108,3 +1108,77 @@ button.gift__btn:hover, button.gift__btn:focus-visible { background: var(--on-da
 .pais__art { margin: 0 auto; width: min(100%, 860px); }
 .pais__art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 @media (max-width: 560px) { .pais__art { width: calc(100% + 24px); margin-inline: -12px; } }
+
+/* ==========================================================
+   v19 · Ajustes da noiva (09/12)
+   ========================================================== */
+
+/* O convite: cartão impresso, letras em caixa alta, cantos ornamentados */
+.convite .wrap { display: grid; justify-items: center; }
+.card-convite { position: relative; width: min(100%, 640px); background: #FBFAF6; padding: clamp(56px, 7vw, 84px) clamp(28px, 6vw, 72px); text-align: center; display: grid; justify-items: center; gap: 22px; box-shadow: 0 26px 50px -34px rgba(42, 38, 19, .55), 0 0 0 1px rgba(42, 38, 19, .08); }
+.card-convite::before, .card-convite::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(110, 107, 73, .55); }
+.card-convite::before { inset: 14px; }
+.card-convite::after { inset: 20px; border-color: rgba(110, 107, 73, .28); }
+.card-convite__corner { position: absolute; width: 64px; aspect-ratio: 555 / 430; color: var(--olive); background-color: currentColor; -webkit-mask: url("assets/ornamento-base.svg") center / contain no-repeat; mask: url("assets/ornamento-base.svg") center / contain no-repeat; opacity: .8; }
+.card-convite__corner--tl { top: 30px; left: 30px; transform: rotate(135deg); }
+.card-convite__corner--tr { top: 30px; right: 30px; transform: rotate(-135deg); }
+.card-convite__corner--bl { bottom: 30px; left: 30px; transform: rotate(45deg); }
+.card-convite__corner--br { bottom: 30px; right: 30px; transform: rotate(-45deg); }
+.card-convite__crest { width: 54px; color: var(--olive); margin-bottom: 6px; }
+.card-convite__caps { margin: 0; max-width: 30em; font-size: 15px; font-weight: 500; line-height: 1.95; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.card-convite__soft { margin: 6px 0 0; font-style: italic; font-size: 20px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
+.card-convite__rule { width: 56px; height: 1px; background: var(--olive); opacity: .6; }
+.card-convite__sign { width: min(300px, 80%); color: var(--forest); margin-top: 4px; }
+.card-convite__date { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .5em; color: var(--olive); }
+@media (max-width: 560px) {
+  .card-convite { padding: 64px 30px; gap: 18px; }
+  .card-convite__caps { font-size: 12.5px; letter-spacing: .16em; line-height: 1.9; }
+  .card-convite__corner { width: 40px; }
+  .card-convite__corner--tl, .card-convite__corner--tr { top: 24px; } .card-convite__corner--bl, .card-convite__corner--br { bottom: 24px; }
+  .card-convite__corner--tl, .card-convite__corner--bl { left: 24px; } .card-convite__corner--tr, .card-convite__corner--br { right: 24px; }
+  .card-convite__soft { font-size: 18px; }
+}
+
+/* Atalho "Nossa história": iniciais da logo no lugar das pombas */
+.path__crest { width: 42px; color: currentColor; transition: transform .9s var(--ease-out), color .5s; }
+.path:hover .path__crest { transform: translateY(-3px); color: var(--forest); }
+
+/* Nossa história: capa com foto do casal */
+.page-head.scene.page-head--nos { background-image: linear-gradient(180deg, rgba(20, 16, 12, .55), rgba(20, 16, 12, .35) 45%, rgba(20, 16, 12, .6)), url("assets/fotos/historia-capa.jpg"); background-size: cover; background-position: center, 50% 38%; }
+.page-head--nos .page-lead { font-style: italic; font-size: clamp(19px, 2vw, 24px); }
+@media (max-width: 1040px) { .page-head.scene.page-head--nos { background-image: linear-gradient(180deg, rgba(20, 16, 12, .6), rgba(20, 16, 12, .4) 45%, rgba(20, 16, 12, .65)), url("assets/fotos/historia-capa.jpg"); background-position: center, 47% 40%; } }
+
+/* Capítulos: no celular, só o texto (sem fotos) */
+@media (max-width: 720px) { .chapter__photo { display: none !important; } }
+
+/* Noivado: várias fotos em vez de uma */
+.noivado { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: clamp(10px, 1.6vw, 18px); width: min(100%, 820px); margin: 0 auto clamp(40px, 5vw, 60px); }
+.noivado figure { margin: 0; background: #FBFAF6; padding: 8px 8px 26px; box-shadow: 0 14px 28px -18px rgba(42, 38, 19, .6), 0 0 0 1px rgba(42, 38, 19, .06); }
+.noivado img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.noivado__a { transform: rotate(-3deg) translateY(14px); }
+.noivado__b { position: relative; z-index: 1; }
+.noivado__c { transform: rotate(3deg) translateY(14px); }
+.noivado__cap { grid-column: 1 / -1; margin: 18px 0 0; text-align: center; font-style: italic; font-size: 17px; color: var(--olive); }
+@media (max-width: 560px) { .noivado { gap: 6px; } .noivado figure { padding: 5px 5px 16px; } }
+
+/* Como chegar: três passos claros */
+.steps { list-style: none; margin: clamp(36px, 4vw, 52px) auto 0; padding: 0; max-width: 1000px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.step { min-width: 0; position: relative; padding: 34px 26px 30px; background: #FBFAF6; border: 1px solid var(--line-strong); text-align: center; display: grid; justify-items: center; gap: 8px; }
+.step--main { border-color: var(--forest); box-shadow: inset 0 0 0 4px #FBFAF6, inset 0 0 0 5px rgba(71, 67, 41, .35); }
+.step__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--olive); font-size: 20px; color: var(--forest); margin-bottom: 6px; }
+.step h3 { margin: 0; font-size: 25px; font-weight: 500; line-height: 1.2; color: var(--ink); }
+.step p:not(.label) { margin: 0; font-size: 17.5px; line-height: 1.5; color: var(--muted); }
+.step strong { font-weight: 600; color: var(--ink); }
+@media (max-width: 820px) { .steps { grid-template-columns: 1fr; max-width: 460px; } }
+
+/* Presentes: foto retrô em cada item */
+.gift { grid-template-rows: auto 1fr auto auto; padding-top: 14px; }
+.gift__ph { margin: 0 0 8px; width: 100%; overflow: hidden; }
+.gift__ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: sepia(.12) contrast(.95); }
+a.gift__btn { cursor: pointer; }
+
+/* Menu do celular: mesma letra do computador (caixa alta) */
+@media (max-width: 1040px) {
+  .nav__links a { font-family: var(--serif) !important; font-size: 15px !important; font-weight: 600; letter-spacing: .3em !important; text-transform: uppercase !important; line-height: 1.4; }
+  .nav__links { gap: 30px; }
+}

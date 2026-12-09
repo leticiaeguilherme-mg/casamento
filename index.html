@@ -64,7 +64,7 @@
   <nav class="paths" aria-label="Atalhos do site">
     <div class="paths__inner">
       <a class="path rv" style="--i:0" href="#historia">
-        <span class="path__iconbox"><span class="icon icon--pombas" aria-hidden="true"></span></span>
+        <span class="path__iconbox"><span class="brasao path__crest" aria-hidden="true"></span></span>
         <span class="path__title">Nossa história</span>
         <span class="path__text">Os caminhos que nos trouxeram até aqui</span>
       </a>
@@ -86,20 +86,22 @@
     </div>
   </nav>
 
-  <!-- O convite: texto, assinatura e a igreja em traço -->
+  <!-- O convite: cartão impresso, como um convite de verdade -->
   <section class="sec sec--ivory convite" id="detalhes">
-    <div class="wrap convite__grid">
-      <div class="convite__text rv">
-        <span class="orn" aria-hidden="true"></span>
-        <p class="label">O convite</p>
-        <h2 class="title">Vamos dizer sim</h2>
-        <p class="convite__lead">Escolhemos a Matriz de Nossa Senhora de Nazaré, em Cachoeira do Campo, erguida no começo do século XVIII e uma das igrejas mais antigas de Minas. É ali, diante de Deus, que queremos você ao nosso lado no dia mais importante das nossas vidas.</p>
-        <p class="convite__lead">Será uma alegria celebrar com você.</p>
-        <span class="nomes convite__sign" role="img" aria-label="Letícia & Guilherme"></span>
-      </div>
-      <figure class="convite__art rv" style="--i:1">
-        <span class="ill" role="img" aria-label="Ilustração da Igreja Matriz Nossa Senhora de Nazaré, em Cachoeira do Campo"></span>
-      </figure>
+    <div class="wrap">
+      <article class="card-convite rv" aria-label="Convite de casamento">
+        <span class="card-convite__corner card-convite__corner--tl" aria-hidden="true"></span>
+        <span class="card-convite__corner card-convite__corner--tr" aria-hidden="true"></span>
+        <span class="card-convite__corner card-convite__corner--bl" aria-hidden="true"></span>
+        <span class="card-convite__corner card-convite__corner--br" aria-hidden="true"></span>
+        <span class="brasao card-convite__crest" aria-hidden="true"></span>
+        <p class="card-convite__caps">Com a bênção de Deus e a alegria de nossas famílias, escolhemos a histórica Matriz de Nossa Senhora de Nazaré, em Cachoeira do Campo, para celebrar nossa união.</p>
+        <span class="card-convite__rule" aria-hidden="true"></span>
+        <p class="card-convite__caps">Diante de Deus, queremos selar nosso amor e iniciar uma nova etapa de nossas vidas, cercados pelas pessoas que fazem parte da nossa história.</p>
+        <p class="card-convite__soft">Será uma alegria ter você conosco nesse dia tão especial.</p>
+        <span class="nomes card-convite__sign" role="img" aria-label="Letícia e Guilherme"></span>
+        <p class="card-convite__date">19 · 06 · 2027</p>
+      </article>
     </div>
   </section>
 
@@ -156,7 +158,7 @@
             <div><dt>Qual é o traje?</dt><dd>Passeio completo. As noites de junho são frias, então vale levar um agasalho elegante.</dd></div>
             <div><dt>Até quando posso confirmar?</dt><dd>Até 19 de maio de 2027, na página Confirmar presença.</dd></div>
             <div><dt>Onde me hospedar?</dt><dd>Na Vila Galé, onde vai ser a festa. A nossa ideia é que todo mundo fique por lá, e em breve teremos um cupom de desconto para os convidados. Outras opções estão no Guia de viagem.</dd></div>
-            <div><dt>Como chegar?</dt><dd>Pelo aeroporto de Confins, a cerca de uma hora e meia de carro de Cachoeira do Campo.</dd></div>
+            <div><dt>Como chegar?</dt><dd>Pelo aeroporto de Confins, a cerca de uma hora e meia de carro até Cachoeira do Campo.</dd></div>
           </dl>
           <a class="more" href="#guia">Ver o guia de viagem</a>
         </div>
@@ -168,12 +170,11 @@
 
 <!-- ======================= NOSSA HISTÓRIA ======================= -->
 <section class="view" data-view="historia" id="view-historia" hidden>
-  <header class="page-head scene">
+  <header class="page-head scene page-head--nos">
     <div class="wrap">
       <span class="orn orn--light p-in" style="--i:0" aria-hidden="true"></span>
-      <p class="label label--light p-in" style="--i:1">Nossa história</p>
       <h1 class="page-title p-in" style="--i:2">Movimento e descanso</h1>
-      <p class="page-lead p-in" style="--i:3">Somos dois apaixonados por treino, estrada e sofá. Esta é a nossa história, contada em quatro capítulos, até chegar ao altar.</p>
+      <p class="page-lead p-in" style="--i:3">Nossa história entre movimento e descanso</p>
     </div>
   </header>
 
@@ -186,7 +187,6 @@
           <p class="label">A largada</p>
           <h2 class="title title--sm">Onde tudo começou</h2>
           <p>Nossa história começou no esporte. Entre treinos, provas e uma rotina que muitas vezes começava antes do sol nascer. O que começou como uma parceria de treino foi se transformando em amor. Hoje, além de dividir os desafios do esporte, dividimos a vida, os sonhos e os planos para o futuro.</p>
-          <p class="quote">Numa prova longa, ninguém chega sozinho. Um puxa quando o outro cansa, e os dois cruzam a chegada juntos.</p>
         </div>
       </article>
       <article class="chapter chapter--flip rv">
@@ -221,8 +221,12 @@
 
   <section class="sec sec--ivory">
     <div class="wrap verse">
-      <span class="ill ill--small rv" aria-hidden="true"></span>
-      <figure class="engage rv"><img src="assets/fotos/nos-festa.jpg" alt="Letícia e Guilherme sorrindo na festa de noivado" width="1066" height="1600" loading="lazy" decoding="async"><figcaption>Noivado · 20 de novembro de 2026</figcaption></figure>
+      <div class="noivado rv">
+        <figure class="noivado__a"><img src="assets/fotos/nos-retrato.jpg" alt="Letícia e Guilherme sorrindo, com o anel de noivado" width="465" height="699" loading="lazy" decoding="async"></figure>
+        <figure class="noivado__b"><img src="assets/fotos/nos-festa.jpg" alt="Letícia e Guilherme sorrindo na festa de noivado" width="1066" height="1600" loading="lazy" decoding="async"></figure>
+        <figure class="noivado__c"><img src="assets/fotos/nos-lampiao.jpg" alt="Letícia e Guilherme à luz de um lampião" width="465" height="699" loading="lazy" decoding="async"></figure>
+        <p class="noivado__cap">Noivado · 20 de novembro de 2026</p>
+      </div>
       <blockquote class="rv" style="--i:1">É melhor serem dois do que um. Se um cair, o outro o levantará.</blockquote>
       <p class="label rv" style="--i:2">Eclesiastes 4,9-10</p>
       <span class="orn orn--base rv" style="--i:3" aria-hidden="true"></span>
@@ -379,30 +383,26 @@
           <h2 class="title">Do aeroporto ao altar</h2>
           <p class="head__text">Quem vem de avião desembarca em Confins. De lá, é pegar a estrada rumo à serra: em cerca de uma hora e meia, o asfalto dá lugar às curvas de Minas e às torres da igreja.</p>
         </header>
-        <div class="trip" id="trip">
-          <div class="road" aria-hidden="true"><span class="road__line"></span></div>
-          <ol class="route">
-            <li class="route__stop" data-stop>
-              <span class="cartouche cartouche--sm" aria-hidden="true"><span class="cartouche__frame"></span><span class="cartouche__num">I</span></span>
-              <div><p class="label">Chegada</p><h3>Aeroporto de Confins</h3><p>Belo Horizonte</p></div>
-            </li>
-            <li class="route__leg"><span>1h30 de carro</span></li>
-            <li class="route__stop route__stop--main" data-stop>
-              <span class="cartouche cartouche--sm" aria-hidden="true"><span class="cartouche__frame"></span><span class="cartouche__num">II</span></span>
-              <div><p class="label">Cerimônia · 15h</p><h3>Cachoeira do Campo</h3><p>Igreja Matriz e recepção</p></div>
-            </li>
-            <li class="route__leg"><span>20 km</span></li>
-            <li class="route__stop" data-stop>
-              <span class="cartouche cartouche--sm" aria-hidden="true"><span class="cartouche__frame"></span><span class="cartouche__num">III</span></span>
-              <div><p class="label">Para passear</p><h3>Ouro Preto</h3><p>Centro histórico</p></div>
-            </li>
-            <li class="route__leg"><span>15 minutos</span></li>
-            <li class="route__stop" data-stop>
-              <span class="cartouche cartouche--sm" aria-hidden="true"><span class="cartouche__frame"></span><span class="cartouche__num">IV</span></span>
-              <div><p class="label">Bate e volta</p><h3>Mariana</h3><p>A primeira cidade de Minas</p></div>
-            </li>
-          </ol>
-        </div>
+        <ol class="steps">
+          <li class="step rv" style="--i:0">
+            <span class="step__num" aria-hidden="true">1</span>
+            <p class="label">De avião</p>
+            <h3>Aeroporto de Confins</h3>
+            <p>O aeroporto de Belo Horizonte é o mais perto. Vale alugar um carro por lá.</p>
+          </li>
+          <li class="step step--main rv" style="--i:1">
+            <span class="step__num" aria-hidden="true">2</span>
+            <p class="label">Cerimônia e festa · 15h</p>
+            <h3>Cachoeira do Campo</h3>
+            <p>Cerca de <strong>1h30 de carro</strong> saindo de Confins. A igreja e a Vila Galé ficam ali.</p>
+          </li>
+          <li class="step rv" style="--i:2">
+            <span class="step__num" aria-hidden="true">3</span>
+            <p class="label">Para passear</p>
+            <h3>Ouro Preto e Mariana</h3>
+            <p>Ouro Preto fica a <strong>20 km</strong> da igreja, e Mariana a mais 15 minutos de Ouro Preto.</p>
+          </li>
+        </ol>
         <p class="note rv">Vai se hospedar no centro histórico? Combine com antecedência o transporte até Cachoeira do Campo, porque as ladeiras e a volta à noite pedem planejamento.</p>
       </div>
     </section>
@@ -626,7 +626,6 @@
       <h2 class="title title--light rv" style="--i:1">Com carinho</h2>
       <p class="giftsband__text rv" style="--i:2">A sua presença é o nosso maior presente. Para quem quiser nos presentear, escolhemos alguns mimos para a nossa nova vida a dois.</p>
       <ul class="giftlist" id="giftList"></ul>
-      <p class="giftsband__note rv">Pix sem taxa, direto para os noivos, ou cartão de crédito em até 12x.</p>
       <p class="gifts rv" style="--i:3" id="giftsMore" hidden><a id="giftsLink" class="more more--light" href="#" target="_blank" rel="noopener">Lista de presentes</a></p>
     </div>
   </section>

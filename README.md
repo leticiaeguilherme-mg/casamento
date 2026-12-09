@@ -44,3 +44,5 @@ Dicas de Viagem e Eating the World.
 O brasão animado é carregado por JavaScript e não funciona abrindo o arquivo com
 dois cliques. Teste pelo GitHub Pages ou com um servidor local
 (python3 -m http.server na pasta do site). Sem servidor, aparece o brasão estático.
+
+Última atualização: 07/12/2026.

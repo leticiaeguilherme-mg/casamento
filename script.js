@@ -16,25 +16,23 @@ const CONFIG = {
   // presente. O dinheiro cai direto na conta da chave, sem taxa.
   // Preencha os três campos (nome e cidade sem acento, como no banco).
   pix: { chave: "", nome: "", cidade: "" },
-  // Cartão: link de pagamento do Asaas de cada presente vai em "url".
+  // Cartão e Pix pelo Asaas: o link de cada presente vai em "url".
+  // Sem chave Pix acima, o botão Presentear abre direto o link do Asaas.
   // cartaoLivre = link do Asaas com valor em aberto (para "Outro valor").
   cartaoLivre: "",
   gifts: [
-    { nome: "Flores para alegrar a nossa casa", valor: 179, url: "" },
-    { nome: "Suplementos para os treinos dos noivos", valor: 239, url: "" },
-    { nome: "Cafés especiais para a noiva acordar feliz", valor: 310, url: "" },
-    { nome: "Par de óculos para a noiva fazer a sua primeira maratona aquática", valor: 888, url: "" },
-    { nome: "Inscrição para o noivo fazer o seu primeiro Ironman", valor: 4110, url: "" },
-    { nome: "Jantar romântico à luz de velas", valor: 649, url: "" },
-    { nome: "Uma garrafa de vinho para abrir com 1 ano de casados", valor: 1500, url: "" },
-    { nome: "Um par de tênis para o noivo correr mais rápido", valor: 759, url: "" },
-    { nome: "Recovery pós-prova para os noivos", valor: 575, url: "" },
-    { nome: "Um mês de assessoria para a noiva voltar a treinar", valor: 480, url: "" },
-    { nome: "Nosso primeiro jantar de aniversário de casamento", valor: 1125, url: "" },
-    { nome: "Uma camisa nova do Palmeiras para o noivo", valor: 395, url: "" },
-    { nome: "Um passeio surpresa na lua de mel", valor: 2250, url: "" },
-    { nome: "Uma escapada romântica no primeiro ano de casamento", valor: 3499, url: "" },
-    { nome: "Um empurrãozinho para o noivo comprar uma bicicleta nova", valor: 10000, url: "" }
+    { nome: "Flores para alegrar a nossa casa", valor: 179, url: "https://www.asaas.com/000/c/ed0txe7jrgwkgfrt", foto: "assets/presentes/flores.jpg" },
+    { nome: "Suplementos para os treinos dos noivos", valor: 239, url: "https://www.asaas.com/000/c/x1kual4atruyly86", foto: "assets/presentes/suplementos.jpg" },
+    { nome: "Cafés especiais para a noiva acordar feliz", valor: 310, url: "https://www.asaas.com/000/c/kvt9205c7nl1p7yl", foto: "assets/presentes/cafe.jpg" },
+    { nome: "Par de óculos para a noiva fazer a sua primeira maratona aquática", valor: 888, url: "https://www.asaas.com/000/c/ajqavlkdpkuynfp3", foto: "assets/presentes/oculos.jpg" },
+    { nome: "Inscrição para o noivo fazer o seu primeiro Ironman full", valor: 4110, url: "https://www.asaas.com/000/c/j6tffznjhloo1guj", foto: "assets/presentes/ironman.jpg" },
+    { nome: "Jantar romântico à luz de velas", valor: 649, url: "https://www.asaas.com/000/c/dq8pi9lxp851mb6i", foto: "assets/presentes/jantar.jpg" },
+    { nome: "Uma garrafa de vinho para abrir com 1 ano de casados", valor: 1500, url: "https://www.asaas.com/000/c/mlcjoxdymzzxr1vq", foto: "assets/presentes/vinho.jpg" },
+    { nome: "Um par de tênis para o noivo correr mais rápido", valor: 759, url: "https://www.asaas.com/000/c/evazgxzf89fh87bd", foto: "assets/presentes/tenis.jpg" },
+    { nome: "Recovery pós-prova para os noivos", valor: 575, url: "https://www.asaas.com/000/c/k1tuv8avnezj4evq", foto: "assets/presentes/recovery.jpg" },
+    { nome: "Um mês de assessoria para a noiva voltar a treinar", valor: 480, url: "https://www.asaas.com/000/c/f87dre8h0r8qvpht", foto: "assets/presentes/assessoria.jpg" },
+    { nome: "Uma escapada romântica no primeiro ano de casamento", valor: 3499, url: "https://www.asaas.com/000/c/o0g1p7wwawf8gzli", foto: "assets/presentes/escapada.jpg" },
+    { nome: "Um empurrãozinho para o noivo comprar uma bicicleta nova", valor: 10000, url: "https://www.asaas.com/000/c/mhgas93m94yk0g5g", foto: "assets/presentes/bicicleta.jpg" }
   ]
 };
 
@@ -335,7 +333,9 @@ checkPhotos(document);
 
 /* ---------- Guia: o carrinho na estrada ---------- */
 const trip = (function () {
-  const box = $("#trip"), road = $(".road", box), car = $("#car"), stops = $$("[data-stop]", box);
+  const box = $("#trip");
+  if (!box) return { refresh() {} };
+  const road = $(".road", box), car = $("#car"), stops = $$("[data-stop]", box);
   // Sem o carrinho: as paradas acendem uma a uma, no mesmo ritmo
   const noCar = { style: {}, classList: { toggle() {} } };
   let pos = [], vertical = false, raf = 0, running = false, t0 = 0;
@@ -430,14 +430,19 @@ const trip = (function () {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const P = CONFIG.pix || {};
   const pixOn = !!(P.chave && P.nome && P.cidade);
-  const items = CONFIG.gifts.concat([{ nome: "Outro valor, do jeito que o coração mandar", valor: 0, url: CONFIG.cartaoLivre, livre: true }]);
+  const items = CONFIG.gifts;
   list.innerHTML = items.map((g, i) => {
-    const on = pixOn || g.url;
+    const btn = pixOn
+      ? `<button type="button" class="gift__btn" data-gift="${i}">Presentear</button>`
+      : g.url
+        ? `<a class="gift__btn" href="${esc(g.url)}" target="_blank" rel="noopener">Presentear</a>`
+        : `<span class="gift__btn is-soon">Em breve</span>`;
     return `
-    <li class="gift rv${g.livre ? " gift--free" : ""}" style="--i:${i % 3}">
+    <li class="gift rv" style="--i:${i % 3}">
+      ${g.foto ? `<figure class="gift__ph"><img src="${esc(g.foto)}" alt="" width="520" height="390" loading="lazy" decoding="async"></figure>` : ""}
       <p class="gift__name">${esc(g.nome)}</p>
-      <p class="gift__price">${g.livre ? "Valor livre" : brl(g.valor)}</p>
-      ${on ? `<button type="button" class="gift__btn" data-gift="${i}">Presentear</button>` : `<span class="gift__btn is-soon">Em breve</span>`}
+      <p class="gift__price">${brl(g.valor)}</p>
+      ${btn}
     </li>`;
   }).join("");
 
