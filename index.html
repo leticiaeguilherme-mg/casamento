@@ -34,6 +34,8 @@
   </div>
 </header>
 
+<a href="#presenca" class="rsvp-fab" id="rsvpFab">Confirmar presença</a>
+
 <main id="views">
 
 <!-- ======================= INÍCIO ======================= -->
@@ -232,11 +234,50 @@
       <span class="orn orn--base rv" style="--i:3" aria-hidden="true"></span>
     </div>
   </section>
+
+  <!-- Nós: fotos do casal passando em linha -->
+  <section class="album" aria-label="Fotos do noivado">
+    <div class="album__head">
+      <p class="label">Noivado · 20 de novembro de 2026</p>
+      <p class="album__title">Nós</p>
+    </div>
+    <div class="album__track">
+      <ul class="album__strip">
+        <li><img src="assets/fotos/nos-abraco.jpg" alt="Guilherme sorrindo enquanto Letícia encosta a cabeça no ombro dele" width="521" height="783" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-maos.jpg" alt="Letícia e Guilherme de mãos dadas" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-olhar.jpg" alt="Letícia abraçada a Guilherme, em preto e branco" width="521" height="783" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-retrato.jpg" alt="Letícia e Guilherme sorrindo, com o anel de noivado" width="465" height="699" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-sorriso.jpg" alt="Letícia sorrindo para Guilherme ao lado de um lampião" width="521" height="783" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-beijo.jpg" alt="Letícia e Guilherme se beijando no jardim, à noite" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-anel.jpg" alt="Guilherme colocando a aliança de noivado na mão de Letícia" width="521" height="783" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-porta.jpg" alt="Letícia e Guilherme abraçados diante de uma porta antiga" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-lampiao.jpg" alt="Letícia e Guilherme à luz de um lampião" width="465" height="699" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-jardim.jpg" alt="Letícia e Guilherme abraçados no jardim, à noite" width="521" height="783" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-flores.jpg" alt="Letícia e Guilherme se beijando sob uma árvore florida" width="1066" height="1599" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-festa.jpg" alt="Letícia e Guilherme sorrindo na festa de noivado" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li><img src="assets/fotos/nos-leticia.jpg" alt="Letícia de vestido vinho diante de um muro de folhagens" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-abraco.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-maos.jpg" alt="" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-olhar.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-retrato.jpg" alt="" width="465" height="699" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-sorriso.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-beijo.jpg" alt="" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-anel.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-porta.jpg" alt="" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-lampiao.jpg" alt="" width="465" height="699" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-jardim.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-flores.jpg" alt="" width="1066" height="1599" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-festa.jpg" alt="" width="1066" height="1600" loading="eager" decoding="async"></li>
+        <li aria-hidden="true"><img src="assets/fotos/nos-leticia.jpg" alt="" width="521" height="783" loading="eager" decoding="async"></li>
+      </ul>
+    </div>
+    <p class="album__hint">Toque em uma foto para ampliar</p>
+  </section>
 </section>
 
 <!-- ======================= MANUAL ======================= -->
 <section class="view" data-view="manual" id="view-manual" hidden>
-  <header class="page-head scene">
+  <header class="page-head scene page-head--manual">
     <div class="wrap">
       <span class="orn orn--light p-in" style="--i:0" aria-hidden="true"></span>
       <p class="label label--light p-in" style="--i:1">Para quem estará no altar com a gente</p>
@@ -286,7 +327,7 @@
           <h2 class="title">Terno cinza chumbo</h2>
           <p class="head__text">Com gravata no mesmo tom do terno.</p>
         </header>
-        <figure class="pais__art rv" style="--i:1"><img src="assets/trajes/pais.jpg" alt="Ilustração de três senhores de terno cinza chumbo com colete e gravata no mesmo tom" width="1600" height="1011" loading="lazy"></figure>
+        <figure class="attire__art attire__art--stone rv" style="--i:1"><img src="assets/trajes/pais.jpg" alt="Ilustração de três senhores de terno cinza chumbo com colete e gravata no mesmo tom" loading="lazy"></figure>
         <ul class="swatches swatches--solo rv" aria-label="Paleta do traje dos pais">
           <li style="--c:#43464A">Terno</li><li style="--c:#43464A">Gravata</li>
         </ul>
@@ -357,7 +398,7 @@
 
 <!-- ======================= GUIA ======================= -->
 <section class="view" data-view="guia" id="view-guia" hidden>
-  <header class="page-head scene">
+  <header class="page-head scene page-head--guia">
     <div class="wrap">
       <span class="orn orn--light p-in" style="--i:0" aria-hidden="true"></span>
       <p class="label label--light p-in" style="--i:1">Venha pelo casamento, fique por Minas</p>
@@ -588,7 +629,7 @@
 
 <!-- ======================= PRESENÇA ======================= -->
 <section class="view" data-view="presenca" id="view-presenca" hidden>
-  <header class="page-head scene rsvp-head">
+  <header class="page-head scene rsvp-head page-head--presenca">
     <div class="wrap">
       <span class="orn orn--light p-in" style="--i:0" aria-hidden="true"></span>
       <p class="label label--light p-in" style="--i:1">Responda até 19 de maio de 2027</p>
@@ -632,22 +673,6 @@
 </section>
 
 </main>
-
-<!-- Fotos do casal, em todas as páginas, antes do rodapé -->
-<section class="album" aria-label="Fotos do noivado">
-  <div class="album__head">
-    <p class="label">Noivado · 20 de novembro de 2026</p>
-    <p class="album__title">Nós</p>
-  </div>
-  <ul class="album__strip">
-      <li><img src="assets/fotos/nos-abraco.jpg" alt="Guilherme sorrindo enquanto Letícia encosta a cabeça no ombro dele" width="521" height="783" loading="lazy" decoding="async"></li>
-      <li><img src="assets/fotos/nos-olhar.jpg" alt="Letícia abraçada a Guilherme, em preto e branco" width="521" height="783" loading="lazy" decoding="async"></li>
-      <li><img src="assets/fotos/nos-sorriso.jpg" alt="Letícia sorrindo para Guilherme ao lado de um lampião" width="521" height="783" loading="lazy" decoding="async"></li>
-      <li><img src="assets/fotos/nos-anel.jpg" alt="Guilherme colocando a aliança de noivado na mão de Letícia" width="521" height="783" loading="lazy" decoding="async"></li>
-      <li><img src="assets/fotos/nos-jardim.jpg" alt="Letícia e Guilherme abraçados no jardim, à noite" width="521" height="783" loading="lazy" decoding="async"></li>
-      <li><img src="assets/fotos/nos-leticia.jpg" alt="Letícia de vestido vinho diante de um muro de folhagens" width="521" height="783" loading="lazy" decoding="async"></li>
-  </ul>
-</section>
 
 <footer class="footer">
   <div class="wrap footer__inner">

@@ -1206,3 +1206,49 @@ body.is-locked { overflow: hidden; }
 
 footer.footer { background-image: linear-gradient(180deg, rgba(20, 16, 12, .72), rgba(20, 16, 12, .6) 45%, rgba(20, 16, 12, .8)), url("assets/fotos/rodape.jpg"); background-size: cover; background-position: center, 38% 16%; padding-block: clamp(90px, 10vw, 130px) 56px; }
 @media (max-width: 720px) { footer.footer { background-position: center, 30% 40%; } }
+
+/* ==========================================================
+   v21 · Ajustes de 10/12
+   ========================================================== */
+
+/* Topo de Manual, Guia e Confirmar presença com foto dos noivos */
+.page-head.scene.page-head--manual, .page-head.scene.page-head--guia, .page-head.scene.page-head--presenca { background-size: cover; }
+.page-head.scene.page-head--manual { background-image: linear-gradient(180deg, rgba(20, 16, 12, .55), rgba(20, 16, 12, .4) 45%, rgba(20, 16, 12, .62)), url("assets/fotos/capa-manual.jpg"); background-position: center, 50% 62%; }
+.page-head.scene.page-head--guia { background-image: linear-gradient(180deg, rgba(20, 16, 12, .5), rgba(20, 16, 12, .35) 45%, rgba(20, 16, 12, .6)), url("assets/fotos/capa-guia.jpg"); background-position: center, 45% 40%; }
+.page-head.scene.page-head--presenca { background-image: linear-gradient(180deg, rgba(20, 16, 12, .58), rgba(20, 16, 12, .42) 45%, rgba(20, 16, 12, .66)), url("assets/fotos/capa-presenca.jpg"); background-position: center, 50% 50%; }
+@media (max-width: 1040px) {
+  .page-head.scene.page-head--manual { background-image: linear-gradient(180deg, rgba(20, 16, 12, .6), rgba(20, 16, 12, .45) 45%, rgba(20, 16, 12, .66)), url("assets/fotos/capa-manual.jpg"); background-position: center, 50% 70%; }
+  .page-head.scene.page-head--guia { background-image: linear-gradient(180deg, rgba(20, 16, 12, .55), rgba(20, 16, 12, .4) 45%, rgba(20, 16, 12, .62)), url("assets/fotos/capa-guia.jpg"); background-position: center, 42% 40%; }
+  .page-head.scene.page-head--presenca { background-image: linear-gradient(180deg, rgba(20, 16, 12, .6), rgba(20, 16, 12, .45) 45%, rgba(20, 16, 12, .68)), url("assets/fotos/capa-presenca.jpg"); background-position: center, 45% 50%; }
+}
+
+/* Convite retangular, como um convite impresso */
+.card-convite { width: min(100%, 540px); aspect-ratio: 5 / 7; align-content: center; }
+@media (max-width: 560px) { .card-convite { aspect-ratio: 5 / 8; } }
+
+/* Nós: linha de fotos passando, dentro da Nossa história */
+.album { background: var(--ivory); padding-block: clamp(56px, 7vw, 96px); }
+.album__track { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.album__strip { display: flex !important; gap: 10px; width: max-content; animation: album-roll 70s linear infinite; }
+.album__track:hover .album__strip, .album__track:focus-within .album__strip { animation-play-state: paused; }
+.album__strip li { flex: 0 0 auto; height: clamp(220px, 30vw, 380px); aspect-ratio: auto !important; width: auto; background: none; }
+.album__strip img { height: 100%; width: auto; object-fit: cover; }
+.album__hint { margin: 18px 0 0; text-align: center; font-style: italic; font-size: 16px; color: var(--muted); }
+@keyframes album-roll { to { transform: translateX(calc(-50% - 5px)); } }
+@media (prefers-reduced-motion: reduce) { .album__strip { animation: none; } .album__track { overflow-x: auto; } }
+
+/* Presentes: fotos em preto e branco */
+.gift__ph img { filter: grayscale(1) contrast(1.05); }
+
+/* Confirmar presença mais visível */
+.nav__rsvp .frame__out { fill: rgba(241, 238, 228, .14); }
+.nav.is-solid .nav__rsvp .frame__out { fill: var(--forest); }
+.nav.is-solid .nav__rsvp { color: var(--ivory) !important; }
+.nav__links-rsvp { color: #F1EEE4 !important; }
+.rsvp-fab { position: fixed; z-index: 150; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); padding: 15px 34px; background: var(--forest); color: #F1EEE4; font-size: 13px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(241, 238, 228, .35) inset, 0 0 0 5px var(--forest), 0 14px 30px -10px rgba(0, 0, 0, .55); transition: transform .5s var(--ease-out, ease), opacity .4s; opacity: 0; pointer-events: none; }
+.rsvp-fab.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+@media (min-width: 1041px) { .rsvp-fab { left: auto; right: 28px; transform: translate(0, 140%); } .rsvp-fab.is-on { transform: none; } }
+body.is-locked .rsvp-fab, .nav.is-open ~ .rsvp-fab { opacity: 0; pointer-events: none; }
+.card-convite { min-width: 0; }
+@media (max-width: 560px) { .card-convite { aspect-ratio: auto; min-height: 150vw; } }
+@media (max-width: 1040px) { .footer { padding-bottom: 110px !important; } }

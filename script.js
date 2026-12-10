@@ -31,6 +31,9 @@ const CONFIG = {
     { nome: "Um par de tênis para o noivo correr mais rápido", valor: 759, url: "https://www.asaas.com/000/c/evazgxzf89fh87bd", foto: "assets/presentes/tenis.jpg" },
     { nome: "Recovery pós-prova para os noivos", valor: 575, url: "https://www.asaas.com/000/c/k1tuv8avnezj4evq", foto: "assets/presentes/recovery.jpg" },
     { nome: "Um mês de assessoria para a noiva voltar a treinar", valor: 480, url: "https://www.asaas.com/000/c/f87dre8h0r8qvpht", foto: "assets/presentes/assessoria.jpg" },
+    { nome: "Nosso primeiro jantar de aniversário de casamento", valor: 1125, url: "https://www.asaas.com/000/c/8mb1t734pl2fj2bl", foto: "assets/presentes/aniversario.jpg" },
+    { nome: "Uma camisa nova do Palmeiras para o noivo", valor: 395, url: "https://www.asaas.com/000/c/91hbnzpzdu8d50yi", foto: "assets/presentes/palmeiras.jpg" },
+    { nome: "Um passeio surpresa na lua de mel", valor: 2250, url: "https://www.asaas.com/000/c/zimx3est8nigtnvy", foto: "assets/presentes/luademel.jpg" },
     { nome: "Uma escapada romântica no primeiro ano de casamento", valor: 3499, url: "https://www.asaas.com/000/c/o0g1p7wwawf8gzli", foto: "assets/presentes/escapada.jpg" },
     { nome: "Um empurrãozinho para o noivo comprar uma bicicleta nova", valor: 10000, url: "https://www.asaas.com/000/c/mhgas93m94yk0g5g", foto: "assets/presentes/bicicleta.jpg" }
   ]
@@ -527,10 +530,11 @@ showView(viewFromHash());
   }
   function open(el) {
     const group = el.closest(".album__strip, .noivado, .chapters") || el.parentElement;
-    list = [...group.querySelectorAll("img")].filter((i) => i.offsetParent);
+    const seen = new Set();
+    list = [...group.querySelectorAll("img")].filter((i) => i.offsetParent && !seen.has(i.getAttribute("src")) && seen.add(i.getAttribute("src")));
     if (!list.length) list = [el];
     lastFocus = document.activeElement;
-    show(list.indexOf(el));
+    show(Math.max(0, list.findIndex((i) => i.getAttribute("src") === el.getAttribute("src"))));
     lb.hidden = false;
     document.body.classList.add("is-locked");
     requestAnimationFrame(() => lb.classList.add("is-open"));
@@ -543,6 +547,7 @@ showView(viewFromHash());
     if (lastFocus) lastFocus.focus();
   }
   document.querySelectorAll(SEL).forEach((el) => {
+    if (el.closest("[aria-hidden]")) return;
     el.setAttribute("tabindex", "0");
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", "Ampliar foto" + (el.alt ? ": " + el.alt : ""));
@@ -568,4 +573,18 @@ showView(viewFromHash());
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
   });
+})();
+
+
+/* ---------- Botão flutuante "Confirmar presença" ---------- */
+(function rsvpFab() {
+  const fab = document.getElementById("rsvpFab");
+  if (!fab) return;
+  const update = () => {
+    const onRsvp = (location.hash || "#inicio") === "#presenca";
+    fab.classList.toggle("is-on", !onRsvp && window.scrollY > 260);
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("hashchange", () => setTimeout(update, 50));
+  update();
 })();
