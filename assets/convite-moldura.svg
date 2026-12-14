@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="22" width="956" height="596" stroke-width="1.6"/>
+  <rect x="30" y="30" width="940" height="580" stroke-width="0.8"/>
+  <rect x="118" y="92" width="764" height="456" rx="30" stroke-width="4"/>
+  <rect x="132" y="106" width="736" height="428" rx="20" stroke-width="1.6"/>
+  <g id="c" stroke-width="4">
+    <path d="M118 150 C 86 150, 62 128, 66 100 C 70 72, 104 62, 122 80 C 136 94, 128 116, 110 114 C 98 113, 96 100, 104 96"/>
+    <path d="M176 92 C 176 60, 154 36, 126 40 C 98 44, 88 78, 106 96"/>
+    <path d="M118 210 C 96 210, 84 196, 88 182" stroke-width="2.4"/>
+    <path d="M236 92 C 236 70, 222 58, 208 62" stroke-width="2.4"/>
+  </g>
+  <use href="#c" transform="translate(1000 0) scale(-1 1)"/>
+  <use href="#c" transform="translate(0 640) scale(1 -1)"/>
+  <use href="#c" transform="translate(1000 640) scale(-1 -1)"/>
+  <g id="t" stroke-width="4">
+    <path d="M500 92 C 486 58, 450 44, 428 60 C 408 74, 414 102, 436 104 C 452 105, 458 88, 446 82"/>
+    <path d="M500 92 C 514 58, 550 44, 572 60 C 592 74, 586 102, 564 104 C 548 105, 542 88, 554 82"/>
+    <path d="M428 60 C 404 50, 372 58, 360 76 C 352 88, 350 92, 340 92" stroke-width="2.4"/>
+    <path d="M572 60 C 596 50, 628 58, 640 76 C 648 88, 650 92, 660 92" stroke-width="2.4"/>
+    <circle cx="500" cy="70" r="5" stroke-width="2.4"/>
+  </g>
+  <use href="#t" transform="translate(0 640) scale(1 -1)"/>
+  <g id="s" stroke-width="3">
+    <path d="M118 320 C 92 320, 78 300, 86 284 C 94 270, 112 274, 112 288"/>
+    <path d="M118 320 C 92 320, 78 340, 86 356 C 94 370, 112 366, 112 352"/>
+  </g>
+  <use href="#s" transform="translate(1000 0) scale(-1 1)"/>
+</svg>
