@@ -1315,3 +1315,30 @@ footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62),
 .envite__card { width: 86%; }
 .envite__orn { -webkit-mask: none; mask: none; width: 7px; height: 7px; transform: rotate(45deg); background: #9A844E; opacity: .7; }
 @media (max-width: 860px) { .envite { padding: 34px 0 30px; } .envite__card { width: 88%; } .envite__env::before { height: 22%; } }
+
+/* v23 · Convite em papel com relevo (letterpress), sobre foto P&B */
+.convite--foto { position: relative; background-color: #2A2A26; background-image: linear-gradient(180deg, rgba(18, 18, 16, .55), rgba(18, 18, 16, .45)), url("assets/fotos/convite-fundo.jpg"); background-size: cover; background-position: center, 40% 30%; padding-block: clamp(72px, 9vw, 130px); }
+.convite .wrap { display: grid; justify-items: center; }
+.lpc { position: relative; width: min(100%, 1000px); aspect-ratio: 1000 / 640; display: grid; place-items: center; background-color: #F7F4EC;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .25 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7), 0 2px 3px rgba(0, 0, 0, .2); }
+.lpc__emb { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(-1px -1px 0 rgba(255, 255, 255, .95)) drop-shadow(1.2px 1.6px 1px rgba(80, 70, 45, .32)); }
+.lpc__frame { position: absolute; inset: 0; background: #ECE7D9; -webkit-mask: url("assets/convite-moldura.svg") center / 100% 100% no-repeat; mask: url("assets/convite-moldura.svg") center / 100% 100% no-repeat; }
+.lpc__crest { position: absolute; left: 50%; top: 13.5%; width: 4.6%; translate: -50% 0; background: #E8E2D2; display: none; }
+.lpc__body { position: relative; z-index: 1; width: 64%; display: grid; justify-items: center; gap: clamp(8px, 1.2vw, 14px); text-align: center; padding-block: 4%; }
+.lpc__kicker { margin: 0; font-size: clamp(10px, .95vw, 12px); letter-spacing: .5em; text-transform: uppercase; color: #8C7D55; }
+.lpc__caps { margin: 0; font-size: clamp(10.5px, 1.12vw, 13.5px); font-weight: 500; letter-spacing: .17em; line-height: 1.95; text-transform: uppercase; color: #3A3826; text-wrap: balance; }
+.lpc__dot { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid #A6936A; }
+.lpc__soft { margin: 2px 0 0; font-style: italic; font-size: clamp(15px, 1.6vw, 20px); color: #6E6A55; }
+.lpc__names { width: min(300px, 55%); background: #2F3420; margin-top: 2px; }
+.lpc__date { margin: 0; font-size: clamp(10px, .95vw, 12px); letter-spacing: .38em; text-transform: uppercase; color: #8C7D55; }
+@media (max-width: 860px) {
+  .convite--foto { padding-block: 56px; }
+  .lpc { aspect-ratio: auto; padding: 64px 26px; }
+  .lpc__frame { -webkit-mask: none; mask: none; background: none; border: 3px solid #ECE7D9; inset: 14px; border-radius: 16px; box-shadow: inset 0 0 0 8px #F7F4EC, inset 0 0 0 9.5px #ECE7D9; }
+  .lpc__body { width: 100%; gap: 14px; padding-block: 8px; }
+  .lpc__caps { font-size: 12px; letter-spacing: .13em; line-height: 1.9; }
+  .lpc__soft { font-size: 17px; }
+  .lpc__kicker, .lpc__date { font-size: 10.5px; letter-spacing: .3em; }
+  .lpc__names { width: min(260px, 80%); }
+}
