@@ -9,6 +9,9 @@ const CONFIG = {
   // Endereço que recebe as confirmações (Google Apps Script, Formspree...).
   // Enquanto estiver vazio, o formulário avisa que a confirmação abre em breve.
   rsvpEndpoint: "",
+  // E-mails que recebem cada confirmação de presença (via FormSubmit).
+  // O primeiro e-mail recebe, na 1ª confirmação, um pedido de ativação: é só clicar em "Activate".
+  rsvpEmails: ["lele.camps@gmail.com"],
   // Link de uma lista externa (opcional). Vazio = não aparece.
   giftsUrl: "",
   // ---------- LISTA DE PRESENTES ----------
@@ -82,6 +85,7 @@ let introPlayed = false;
 
 function viewFromHash() {
   const h = location.hash.replace("#", "");
+  if (h === "lista") return "presenca";
   return VIEWS.includes(h) ? h : "inicio";
 }
 
@@ -117,8 +121,20 @@ function go(name) {
 
 window.addEventListener("hashchange", () => {
   const h = location.hash.replace("#", "");
+  if (h === "lista") { goLista(); return; }
   if (VIEWS.includes(h) || h === "") go(viewFromHash());
 });
+
+function scrollLista() {
+  const el = document.getElementById("lista-presentes");
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: "smooth" });
+}
+function goLista() {
+  const wait = current === "presenca" ? 0 : 450;
+  if (current !== "presenca") go("presenca");
+  else closeMenu();
+  setTimeout(scrollLista, wait + 50);
+}
 
 /* ---------- Navegação ---------- */
 const nav = $("#nav");
@@ -409,13 +425,34 @@ const trip = (function () {
       msg.textContent = "Preencha seu nome, sobrenome e se você vai.";
       return;
     }
-    if (!CONFIG.rsvpEndpoint) {
+    const emails = (CONFIG.rsvpEmails || []).filter(Boolean);
+    if (!CONFIG.rsvpEndpoint && !emails.length) {
       msg.textContent = "A confirmação abre em breve. Volte aqui mais pertinho da data.";
       return;
     }
     msg.textContent = "Enviando...";
     try {
-      await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: data, mode: "no-cors" });
+      if (CONFIG.rsvpEndpoint) {
+        await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: data, mode: "no-cors" });
+      } else {
+        const body = {
+          Nome: data.get("nome") + " " + data.get("sobrenome"),
+          "Vai?": data.get("vai") === "sim" ? "Sim, com certeza" : "Infelizmente não",
+          Pessoas: data.get("pessoas") || "1",
+          Hospedagem: data.get("hospedagem") || "-",
+          Recado: data.get("recado") || "-",
+          _subject: "RSVP: " + data.get("nome") + " " + data.get("sobrenome") + (data.get("vai") === "sim" ? " vai!" : " não vai"),
+          _template: "table",
+          _captcha: "false"
+        };
+        if (emails.length > 1) body._cc = emails.slice(1).join(",");
+        const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (!r.ok) throw new Error("envio");
+      }
       form.reset();
       msg.textContent = data.get("vai") === "sim"
         ? "Presença confirmada. Nos vemos em Ouro Preto!"
@@ -511,6 +548,7 @@ const trip = (function () {
 
 /* ---------- Início ---------- */
 showView(viewFromHash());
+if (location.hash === "#lista") setTimeout(scrollLista, 400);
 
 
 /* ---------- Fotos do casal: clicar para ampliar ---------- */

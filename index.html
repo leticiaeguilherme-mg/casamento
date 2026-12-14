@@ -27,6 +27,7 @@
       <a href="#historia">Nossa história</a>
       <a href="#manual">Manual</a>
       <a href="#guia">Guia de viagem</a>
+      <a href="#lista">Lista de presentes</a>
       <a href="#presenca" class="nav__links-rsvp">Confirmar presença</a>
     </nav>
     <a href="#presenca" class="nav__rsvp"><svg class="frame" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path class="frame__out" d="M2 23 L10 15 L10 9 A6 6 0 0 0 16 3 L204 3 A6 6 0 0 0 210 9 L210 15 L218 23 L210 31 L210 37 A6 6 0 0 0 204 43 L16 43 A6 6 0 0 0 10 37 L10 31 Z"/><path class="frame__in" d="M9 23 L15 18 L15 12 A4 4 0 0 0 19 8 L201 8 A4 4 0 0 0 205 12 L205 18 L211 23 L205 28 L205 34 A4 4 0 0 0 201 38 L19 38 A4 4 0 0 0 15 34 L15 28 Z"/></svg><span>Confirmar presença</span></a>
@@ -91,19 +92,25 @@
   <!-- O convite: cartão impresso, como um convite de verdade -->
   <section class="sec sec--ivory convite" id="detalhes">
     <div class="wrap">
-      <article class="card-convite rv" aria-label="Convite de casamento">
-        <span class="card-convite__corner card-convite__corner--tl" aria-hidden="true"></span>
-        <span class="card-convite__corner card-convite__corner--tr" aria-hidden="true"></span>
-        <span class="card-convite__corner card-convite__corner--bl" aria-hidden="true"></span>
-        <span class="card-convite__corner card-convite__corner--br" aria-hidden="true"></span>
-        <span class="brasao card-convite__crest" aria-hidden="true"></span>
-        <p class="card-convite__caps">Com a bênção de Deus e a alegria de nossas famílias, escolhemos a histórica Matriz de Nossa Senhora de Nazaré, em Cachoeira do Campo, para celebrar nossa união.</p>
-        <span class="card-convite__rule" aria-hidden="true"></span>
-        <p class="card-convite__caps">Diante de Deus, queremos selar nosso amor e iniciar uma nova etapa de nossas vidas, cercados pelas pessoas que fazem parte da nossa história.</p>
-        <p class="card-convite__soft">Será uma alegria ter você conosco nesse dia tão especial.</p>
-        <span class="nomes card-convite__sign" role="img" aria-label="Letícia e Guilherme"></span>
-        <p class="card-convite__date">19 · 06 · 2027</p>
-      </article>
+      <div class="envite rv" aria-label="Convite de casamento">
+        <span class="envite__env" aria-hidden="true"></span>
+        <article class="envite__card">
+          <span class="envite__seal" aria-hidden="true"><span class="brasao"></span></span>
+          <div class="envite__side">
+            <span class="brasao envite__crest" aria-hidden="true"></span>
+            <span class="nomes envite__names" role="img" aria-label="Letícia e Guilherme"></span>
+            <span class="envite__rule" aria-hidden="true"></span>
+            <p class="envite__date">Sábado<br><b>19 · 06 · 2027</b><br>às 15h</p>
+            <p class="envite__place">Matriz de Nossa Senhora de Nazaré<br>Cachoeira do Campo · Ouro Preto</p>
+          </div>
+          <div class="envite__text">
+            <p class="envite__caps">Com a bênção de Deus e a alegria de nossas famílias, escolhemos a histórica Matriz de Nossa Senhora de Nazaré, em Cachoeira do Campo, para celebrar nossa união.</p>
+            <span class="envite__orn" aria-hidden="true"></span>
+            <p class="envite__caps">Diante de Deus, queremos selar nosso amor e iniciar uma nova etapa de nossas vidas, cercados pelas pessoas que fazem parte da nossa história.</p>
+            <p class="envite__soft">Será uma alegria ter você conosco nesse dia tão especial.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -118,19 +125,20 @@
       <div class="info3">
         <article class="rv" style="--i:0">
           <h3>Pré-wedding</h3>
-          <p><strong>Sexta, 18 de junho de 2027, das 18h30 às 21h30</strong></p>
+          <p><strong>Sexta, 18 de junho de 2027</strong><br><strong>das 18h30 às 21h30</strong></p>
           <p>Vila Galé<br>Cachoeira do Campo</p>
           <a class="more more--light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Vila+Gal%C3%A9+Ouro+Preto+Cachoeira+do+Campo">Ver no mapa</a>
         </article>
         <article class="rv" style="--i:1">
           <h3>Cerimônia</h3>
-          <p><strong>Sábado, 19 de junho de 2027, às 15h</strong></p>
+          <p><strong>Sábado, 19 de junho de 2027</strong><br><strong>às 15h</strong></p>
           <p>Igreja Matriz Nossa Senhora de Nazaré<br>Rua Sete de Setembro, Cachoeira do Campo</p>
           <a class="more more--light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Igreja+Matriz+Nossa+Senhora+de+Nazar%C3%A9+Cachoeira+do+Campo+Ouro+Preto">Ver no mapa</a>
         </article>
         <article class="rv" style="--i:2">
           <h3>Traje</h3>
-          <p><strong>Passeio completo</strong></p>
+          <p><strong>Mulheres</strong><br>vestido longo elegante</p>
+          <p><strong>Homens</strong><br>terno e gravata</p>
           <p>Junho em Minas tem noites frias. Traga um agasalho elegante.</p>
         </article>
       </div>
@@ -151,13 +159,13 @@
   <!-- Dúvidas: cartão com moldura de renda -->
   <section class="sec sec--ivory faq">
     <div class="wrap">
-      <div class="faq__card lace rv">
+      <div class="faq__card faq__card--fine rv">
         <p class="faq__word" aria-hidden="true">Dúvidas</p>
         <div class="faq__body">
           <p class="label">Antes de vir</p>
           <h2 class="title title--sm">Perguntas frequentes</h2>
           <dl class="faq__list">
-            <div><dt>Qual é o traje?</dt><dd>Passeio completo. As noites de junho são frias, então vale levar um agasalho elegante.</dd></div>
+            <div><dt>Qual é o traje?</dt><dd>Para elas, vestido longo elegante. Para eles, terno e gravata. As noites de junho são frias, então vale levar um agasalho elegante.</dd></div>
             <div><dt>Até quando posso confirmar?</dt><dd>Até 19 de maio de 2027, na página Confirmar presença.</dd></div>
             <div><dt>Onde me hospedar?</dt><dd>Na Vila Galé, onde vai ser a festa. A nossa ideia é que todo mundo fique por lá, e em breve teremos um cupom de desconto para os convidados. Outras opções estão no Guia de viagem.</dd></div>
             <div><dt>Como chegar?</dt><dd>Pelo aeroporto de Confins, a cerca de uma hora e meia de carro até Cachoeira do Campo.</dd></div>
@@ -175,8 +183,7 @@
   <header class="page-head scene page-head--nos">
     <div class="wrap">
       <span class="orn orn--light p-in" style="--i:0" aria-hidden="true"></span>
-      <h1 class="page-title p-in" style="--i:2">Movimento e descanso</h1>
-      <p class="page-lead p-in" style="--i:3">Nossa história entre movimento e descanso</p>
+      <h1 class="page-title page-title--phrase p-in" style="--i:2">Nossa história entre movimento e descanso</h1>
     </div>
   </header>
 
@@ -223,12 +230,6 @@
 
   <section class="sec sec--ivory">
     <div class="wrap verse">
-      <div class="noivado rv">
-        <figure class="noivado__a"><img src="assets/fotos/nos-retrato.jpg" alt="Letícia e Guilherme sorrindo, com o anel de noivado" width="465" height="699" loading="lazy" decoding="async"></figure>
-        <figure class="noivado__b"><img src="assets/fotos/nos-festa.jpg" alt="Letícia e Guilherme sorrindo na festa de noivado" width="1066" height="1600" loading="lazy" decoding="async"></figure>
-        <figure class="noivado__c"><img src="assets/fotos/nos-lampiao.jpg" alt="Letícia e Guilherme à luz de um lampião" width="465" height="699" loading="lazy" decoding="async"></figure>
-        <p class="noivado__cap">Noivado · 20 de novembro de 2026</p>
-      </div>
       <blockquote class="rv" style="--i:1">É melhor serem dois do que um. Se um cair, o outro o levantará.</blockquote>
       <p class="label rv" style="--i:2">Eclesiastes 4,9-10</p>
       <span class="orn orn--base rv" style="--i:3" aria-hidden="true"></span>
@@ -440,15 +441,15 @@
           <li class="step rv" style="--i:2">
             <span class="step__num" aria-hidden="true">3</span>
             <p class="label">Para passear</p>
-            <h3>Ouro Preto e Mariana</h3>
-            <p>Ouro Preto fica a <strong>20 km</strong> da igreja, e Mariana a mais 15 minutos de Ouro Preto.</p>
+            <h3>Ouro Preto</h3>
+            <p>O centro histórico fica a <strong>20 km</strong> da igreja, cerca de 30 minutos de carro.</p>
           </li>
         </ol>
         <p class="note rv">Vai se hospedar no centro histórico? Combine com antecedência o transporte até Cachoeira do Campo, porque as ladeiras e a volta à noite pedem planejamento.</p>
       </div>
     </section>
 
-    <section class="sec scene scene--band">
+    <section class="sec scene scene--band clima">
       <div class="wrap">
         <header class="head rv">
           <span class="orn orn--light" aria-hidden="true"></span>
@@ -660,7 +661,7 @@
     </div>
   </section>
 
-  <section class="sec infoband giftsband">
+  <section class="sec infoband giftsband" id="lista-presentes">
     <div class="wrap">
       <span class="orn orn--light rv" aria-hidden="true"></span>
       <p class="label label--light rv">Presentes</p>
@@ -680,7 +681,7 @@
     <span class="nomes footer__names" role="img" aria-label="Letícia & Guilherme"></span>
     <p class="label label--light">19 · 06 · 2027 · Ouro Preto</p>
     <nav class="footer__nav" aria-label="Rodapé">
-      <a href="#historia">Nossa história</a><a href="#manual">Manual</a><a href="#guia">Guia de viagem</a><a href="#presenca">Confirmar presença</a>
+      <a href="#historia">Nossa história</a><a href="#manual">Manual</a><a href="#guia">Guia de viagem</a><a href="#lista">Lista de presentes</a><a href="#presenca">Confirmar presença</a>
     </nav>
     <p class="footer__credit">Universo visual por Valadares Studio</p>
   </div>

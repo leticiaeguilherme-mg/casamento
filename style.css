@@ -1252,3 +1252,66 @@ body.is-locked .rsvp-fab, .nav.is-open ~ .rsvp-fab { opacity: 0; pointer-events:
 .card-convite { min-width: 0; }
 @media (max-width: 560px) { .card-convite { aspect-ratio: auto; min-height: 150vw; } }
 @media (max-width: 1040px) { .footer { padding-bottom: 110px !important; } }
+
+/* ==========================================================
+   v22 · Ajustes de 11 a 14/12
+   ========================================================== */
+
+/* Início: sem o brasão pequeno do menu (o brasão grande já está na capa) */
+body[data-view="inicio"] .nav__logo { visibility: hidden; pointer-events: none; }
+
+/* Nossa história: só a frase, em destaque */
+.page-title--phrase { font-size: clamp(40px, 6.4vw, 92px); line-height: 1.12; max-width: 14em; margin-inline: auto; text-wrap: balance; }
+
+/* Rodapé: volta a gravura da igreja da página inicial */
+footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62), rgba(25, 29, 15, .5) 45%, rgba(25, 29, 15, .78)), url("assets/capa-desk.jpg"); background-size: cover; background-position: center, 62% 72%; }
+@media (max-width: 720px) { footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .6), rgba(25, 29, 15, .5) 45%, rgba(25, 29, 15, .8)), url("assets/capa-mob.jpg"); background-position: center, 64% 70%; } }
+
+/* Clima e mala: foto real de Ouro Preto */
+.sec.scene.clima { background-image: linear-gradient(180deg, rgba(20, 18, 12, .72), rgba(20, 18, 12, .55) 45%, rgba(20, 18, 12, .78)), url("assets/fotos/clima-ouro-preto.jpg"); background-size: cover; background-position: center, 50% 40%; }
+
+/* Dúvidas: moldura fina dupla (diferente da renda do RSVP) */
+.faq__card--fine { position: relative; background: #FBFAF6; border: 1px solid rgba(110, 107, 73, .55); box-shadow: inset 0 0 0 6px #FBFAF6, inset 0 0 0 7px rgba(110, 107, 73, .3), 0 24px 46px -34px rgba(42, 38, 19, .5); }
+
+/* Detalhes: textos mais alinhados */
+.info3 article p { text-wrap: balance; }
+
+/* Convite: cartão horizontal sobre envelope verde, com selo de cera */
+.convite .wrap { display: grid; justify-items: center; }
+.envite { position: relative; width: min(100%, 980px); padding: 34px 0 0; }
+.envite__env { position: absolute; inset: 0 4% 6% 4%; background: #3F4A2C; box-shadow: 0 30px 60px -36px rgba(20, 24, 10, .8); }
+.envite__env::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 62%; background: #4A5634; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.envite__card { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 0.9fr) 1px minmax(0, 1.4fr); align-items: center; gap: clamp(26px, 4vw, 56px); aspect-ratio: 7 / 4.4; margin: 0 auto; width: 92%; padding: clamp(40px, 5vw, 64px) clamp(36px, 5.5vw, 76px); background: #FBF9F2; box-shadow: 0 22px 44px -26px rgba(20, 24, 10, .6), 0 0 0 1px rgba(42, 38, 19, .05); }
+.envite__card::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(154, 132, 78, .7); pointer-events: none; }
+.envite__card::after { content: ""; position: absolute; inset: 19px; border: 1px solid rgba(154, 132, 78, .32); pointer-events: none; }
+.envite__card > .envite__side::after { content: ""; }
+.envite__card { background-image: linear-gradient(90deg, transparent calc(39% - 0.5px), rgba(154, 132, 78, .45) calc(39% - 0.5px), rgba(154, 132, 78, .45) calc(39% + 0.5px), transparent calc(39% + 0.5px)); background-size: 100% 70%; background-position: center; background-repeat: no-repeat; background-color: #FBF9F2; }
+.envite__seal { position: absolute; z-index: 2; left: 50%; top: -30px; translate: -50% 0; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #6E7A4E, #3B4526 62%, #2C341C); box-shadow: 0 6px 14px rgba(20, 24, 10, .45), inset 0 0 0 5px rgba(255, 255, 255, .06), inset 0 0 0 7px rgba(0, 0, 0, .12); }
+.envite__seal .brasao { width: 26px; background: #E8E2CC; }
+.envite__side { grid-column: 1; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.envite__crest { width: 46px; background: #8A7A4E; }
+.envite__names { width: 100%; max-width: 280px; background: var(--forest); }
+.envite__rule { width: 40px; height: 1px; background: #9A844E; }
+.envite__date { margin: 0; font-size: 12.5px; letter-spacing: .32em; text-transform: uppercase; line-height: 2.1; color: var(--olive); }
+.envite__date b { font-weight: 500; font-size: 17px; letter-spacing: .36em; color: var(--ink); }
+.envite__place { margin: 0; font-style: italic; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.envite__text { grid-column: 3; display: grid; justify-items: center; gap: 18px; text-align: center; }
+.envite__caps { margin: 0; font-size: 13.5px; font-weight: 500; letter-spacing: .18em; line-height: 2; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.envite__orn { width: 70px; height: 12px; background: #9A844E; -webkit-mask: url("assets/ornamento-base.svg") center / contain no-repeat; mask: url("assets/ornamento-base.svg") center / contain no-repeat; opacity: .8; }
+.envite__soft { margin: 4px 0 0; font-style: italic; font-size: 20px; line-height: 1.45; color: var(--muted); text-wrap: balance; }
+@media (max-width: 860px) {
+  .envite { padding-top: 30px; }
+  .envite__env { inset: 0 0 3% 0; }
+  .envite__env::before { height: 28%; }
+  .envite__card { width: 92%; aspect-ratio: auto; grid-template-columns: 1fr; gap: 24px; padding: 64px 28px 48px; background-image: none; }
+  .envite__text { grid-column: 1; }
+  .envite__side { grid-column: 1; }
+  .envite__caps { font-size: 12.5px; letter-spacing: .14em; line-height: 1.9; }
+  .envite__soft { font-size: 18px; }
+}
+.envite { padding: 40px 0 44px; }
+.envite__env { inset: 0; }
+.envite__env::before { height: 70%; }
+.envite__card { width: 86%; }
+.envite__orn { -webkit-mask: none; mask: none; width: 7px; height: 7px; transform: rotate(45deg); background: #9A844E; opacity: .7; }
+@media (max-width: 860px) { .envite { padding: 34px 0 30px; } .envite__card { width: 88%; } .envite__env::before { height: 22%; } }
