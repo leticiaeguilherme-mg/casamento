@@ -11,7 +11,7 @@ const CONFIG = {
   rsvpEndpoint: "",
   // E-mails que recebem cada confirmação de presença (via FormSubmit).
   // O primeiro e-mail recebe, na 1ª confirmação, um pedido de ativação: é só clicar em "Activate".
-  rsvpEmails: ["lele.camps@gmail.com"],
+  rsvpEmails: ["lele.camps@gmail.com", "Maykonmoura001@myyahoo.com"],
   // Link de uma lista externa (opcional). Vazio = não aparece.
   giftsUrl: "",
   // ---------- LISTA DE PRESENTES ----------

@@ -1342,3 +1342,28 @@ footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62),
   .lpc__kicker, .lpc__date { font-size: 10.5px; letter-spacing: .3em; }
   .lpc__names { width: min(260px, 80%); }
 }
+
+/* v24 · Convite horizontal com renda em relevo, fundo liso */
+.convite--foto { background: #E7E1D2 !important; background-image: none !important; }
+.lpc { background-color: #F8F5EE; box-shadow: 0 30px 60px -34px rgba(60, 52, 30, .45), 0 1px 2px rgba(60, 52, 30, .12); }
+.lpc__emb { filter: drop-shadow(-1px -1px 0 rgba(255, 255, 255, 1)) drop-shadow(1.3px 1.7px 1px rgba(90, 78, 50, .34)); }
+.lpc__frame { background: #EDE8DA; }
+.lpc__body { width: 66%; }
+@media (max-width: 560px) {
+  .lpc { aspect-ratio: 900 / 1450; padding: 0; }
+  .lpc__frame { inset: 0; border: 0; border-radius: 0; box-shadow: none; background: #EDE8DA; -webkit-mask: url("assets/convite-moldura-v.svg") center / 100% 100% no-repeat; mask: url("assets/convite-moldura-v.svg") center / 100% 100% no-repeat; }
+  .lpc__body { width: 72%; gap: 12px; }
+  .lpc__caps { font-size: 11px; letter-spacing: .11em; line-height: 1.85; }
+  .lpc__soft { font-size: 15.5px; }
+  .lpc__kicker, .lpc__date { font-size: 9.5px; letter-spacing: .22em; }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  .lpc { aspect-ratio: 1000 / 640; padding: 0; }
+  .lpc__frame { inset: 0; border: 0; border-radius: 0; box-shadow: none; background: #EDE8DA; -webkit-mask: url("assets/convite-moldura.svg") center / 100% 100% no-repeat; mask: url("assets/convite-moldura.svg") center / 100% 100% no-repeat; }
+  .lpc__body { width: 70%; gap: 8px; padding: 0; }
+  .lpc__caps { font-size: 10px; letter-spacing: .1em; line-height: 1.75; }
+  .lpc__soft { font-size: 14px; }
+  .lpc__kicker, .lpc__date { font-size: 9px; letter-spacing: .2em; }
+  .lpc__names { width: 180px; }
+}
+@media (max-width: 380px) { .lpc { aspect-ratio: 900 / 1560; } .lpc__caps { font-size: 10.5px; } .lpc__body { width: 76%; } }
