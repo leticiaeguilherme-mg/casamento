@@ -1401,23 +1401,8 @@ footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62),
 /* Presentes: fotos da noiva, quadradas e inteiras */
 .gift__ph img { aspect-ratio: 1 / 1 !important; object-fit: cover; filter: none !important; }
 
-/* Fotos inteiras em qualquer tela: topos com foto e Clima e mala */
-.page-head.scene.page-head--nos { --ph-ratio: 1554 / 1046; --ph-img: url("assets/fotos/historia-capa.jpg"); }
-.page-head.scene.page-head--manual { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-manual.jpg"); }
-.page-head.scene.page-head--guia { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-guia.jpg"); }
-.page-head.scene.page-head--presenca { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-presenca.jpg"); }
-@media (min-width: 901px) {
-  .page-head.scene.page-head--nos, .page-head.scene.page-head--manual, .page-head.scene.page-head--guia, .page-head.scene.page-head--presenca {
-    aspect-ratio: var(--ph-ratio); padding: 80px 0 40px; display: grid; align-items: center; background-size: cover, 100% 100% !important; background-position: center, center !important;
-  }
-}
+/* Clima e mala: foto inteira no celular e tablet */
 @media (max-width: 900px) {
-  .page-head.scene.page-head--nos, .page-head.scene.page-head--manual, .page-head.scene.page-head--guia, .page-head.scene.page-head--presenca {
-    background: #1F1C15 !important; padding: 64px 0 44px !important;
-  }
-  .page-head.scene.page-head--nos::before, .page-head.scene.page-head--manual::before, .page-head.scene.page-head--guia::before, .page-head.scene.page-head--presenca::before {
-    content: ""; display: block; width: 100%; aspect-ratio: var(--ph-ratio); background: var(--ph-img) center / 100% 100% no-repeat; margin-bottom: 34px;
-  }
   .sec.scene.clima { background: #1F1C15 !important; padding-top: 0 !important; }
   .sec.scene.clima::before { content: ""; display: block; width: 100%; aspect-ratio: 1040 / 585; background: url("assets/fotos/clima-ouro-preto.jpg") center / 100% 100% no-repeat; margin-bottom: 48px; }
 }
