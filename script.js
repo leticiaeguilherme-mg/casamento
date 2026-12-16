@@ -449,9 +449,11 @@ const trip = (function () {
         const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
+          referrerPolicy: "strict-origin-when-cross-origin",
           body: JSON.stringify(body)
         });
-        if (!r.ok) throw new Error("envio");
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || String(res.success) === "false") throw new Error(res.message || "envio");
       }
       form.reset();
       msg.textContent = data.get("vai") === "sim"
