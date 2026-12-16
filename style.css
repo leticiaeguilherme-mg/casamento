@@ -1367,3 +1367,71 @@ footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62),
   .lpc__names { width: 180px; }
 }
 @media (max-width: 380px) { .lpc { aspect-ratio: 900 / 1560; } .lpc__caps { font-size: 10.5px; } .lpc__body { width: 76%; } }
+
+/* ==========================================================
+   v25 · Ajustes de 14 a 16/12
+   ========================================================== */
+
+/* Convite com relevo barroco (referência da noiva) */
+.convite--foto { background: #E9E4D8 !important; background-image: none !important; }
+.lpc { aspect-ratio: 1277 / 851 !important; padding: 0 !important; background: #F1ECE1 url("assets/convite-relevo.jpg") center / 100% 100% no-repeat !important; box-shadow: 0 30px 60px -34px rgba(60, 52, 30, .45), 0 1px 2px rgba(60, 52, 30, .14); }
+.lpc__emb { display: none !important; }
+.lpc__body { width: 62% !important; padding-block: 0 !important; }
+.lpc__caps { color: #3E3A2A; }
+@media (max-width: 860px) {
+  .lpc__body { width: 72% !important; gap: 8px !important; }
+  .lpc__caps { font-size: 10px !important; letter-spacing: .09em !important; line-height: 1.7 !important; }
+  .lpc__soft { font-size: 14px !important; }
+  .lpc__names { width: 170px !important; }
+  .lpc__date { font-size: 9px !important; letter-spacing: .2em !important; }
+}
+@media (max-width: 560px) {
+  .lpc { aspect-ratio: 546 / 880 !important; background-image: url("assets/convite-relevo-v.jpg") !important; }
+  .lpc__body { width: 70% !important; gap: 11px !important; }
+  .lpc__caps { font-size: 10.5px !important; letter-spacing: .1em !important; line-height: 1.8 !important; }
+  .lpc__soft { font-size: 15px !important; }
+  .lpc__names { width: min(200px, 80%) !important; }
+}
+@media (max-width: 380px) {
+  .lpc { aspect-ratio: 546 / 940 !important; }
+  .lpc__body { width: 74% !important; gap: 9px !important; }
+  .lpc__caps { font-size: 9.8px !important; line-height: 1.72 !important; }
+}
+
+/* Presentes: fotos da noiva, quadradas e inteiras */
+.gift__ph img { aspect-ratio: 1 / 1 !important; object-fit: cover; filter: none !important; }
+
+/* Fotos inteiras em qualquer tela: topos com foto e Clima e mala */
+.page-head.scene.page-head--nos { --ph-ratio: 1554 / 1046; --ph-img: url("assets/fotos/historia-capa.jpg"); }
+.page-head.scene.page-head--manual { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-manual.jpg"); }
+.page-head.scene.page-head--guia { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-guia.jpg"); }
+.page-head.scene.page-head--presenca { --ph-ratio: 1279 / 848; --ph-img: url("assets/fotos/capa-presenca.jpg"); }
+@media (min-width: 901px) {
+  .page-head.scene.page-head--nos, .page-head.scene.page-head--manual, .page-head.scene.page-head--guia, .page-head.scene.page-head--presenca {
+    aspect-ratio: var(--ph-ratio); padding: 80px 0 40px; display: grid; align-items: center; background-size: cover, 100% 100% !important; background-position: center, center !important;
+  }
+}
+@media (max-width: 900px) {
+  .page-head.scene.page-head--nos, .page-head.scene.page-head--manual, .page-head.scene.page-head--guia, .page-head.scene.page-head--presenca {
+    background: #1F1C15 !important; padding: 64px 0 44px !important;
+  }
+  .page-head.scene.page-head--nos::before, .page-head.scene.page-head--manual::before, .page-head.scene.page-head--guia::before, .page-head.scene.page-head--presenca::before {
+    content: ""; display: block; width: 100%; aspect-ratio: var(--ph-ratio); background: var(--ph-img) center / 100% 100% no-repeat; margin-bottom: 34px;
+  }
+  .sec.scene.clima { background: #1F1C15 !important; padding-top: 0 !important; }
+  .sec.scene.clima::before { content: ""; display: block; width: 100%; aspect-ratio: 1040 / 585; background: url("assets/fotos/clima-ouro-preto.jpg") center / 100% 100% no-repeat; margin-bottom: 48px; }
+}
+
+/* Maquiagem */
+.makeup { background: var(--paper, #F4F1E8); }
+.makeup__card { max-width: 720px; margin: 28px auto 0; padding: clamp(28px, 4vw, 44px); text-align: center; background: #FBFAF6; box-shadow: 0 0 0 1px rgba(42, 38, 19, .08), 0 18px 40px -28px rgba(42, 38, 19, .5); display: grid; gap: 14px; justify-items: center; }
+.makeup__card p { margin: 0; max-width: 56ch; line-height: 1.75; }
+.makeup__steps { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; text-align: left; counter-reset: mk; max-width: 52ch; }
+.makeup__steps li { counter-increment: mk; display: grid; grid-template-columns: 28px 1fr; gap: 10px; line-height: 1.6; }
+.makeup__steps li::before { content: counter(mk); width: 24px; height: 24px; border-radius: 50%; border: 1px solid #A6936A; display: grid; place-items: center; font-size: 12px; color: #8C7D55; }
+.makeup__note { font-size: 13px; color: #8C7D55; font-style: italic; }
+@media (max-width: 600px) {
+  .seg { max-width: 100%; }
+  .seg button { padding: 10px 9px; font-size: 10px !important; letter-spacing: .08em; }
+}
+@media (max-width: 370px) { .seg button { padding: 9px 7px; font-size: 9.5px !important; letter-spacing: .05em; } }

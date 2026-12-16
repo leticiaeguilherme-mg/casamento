@@ -430,7 +430,7 @@ const trip = (function () {
       msg.textContent = "A confirmação abre em breve. Volte aqui mais pertinho da data.";
       return;
     }
-    msg.textContent = "Enviando...";
+    msg.textContent = "Enviando sua confirmação, isso pode levar alguns segundos...";
     try {
       if (CONFIG.rsvpEndpoint) {
         await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: data, mode: "no-cors" });
