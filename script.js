@@ -463,9 +463,9 @@ const trip = (function () {
         };
         if (emails.length > 1) body._cc = emails.slice(1).join(",");
         // Só confirma para o convidado quando o FormSubmit responder que enviou.
-        const slow = setTimeout(() => { msg.textContent = "Ainda enviando, só mais um pouquinho. Não feche esta página."; }, 6000);
+        const slow = setTimeout(() => { msg.textContent = "Ainda enviando, pode levar até 2 minutos. Não feche esta página."; }, 6000);
         const ctrl = new AbortController();
-        const limit = setTimeout(() => ctrl.abort(), 120000);
+        const limit = setTimeout(() => ctrl.abort(), 180000);
         try {
           const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
             method: "POST",
