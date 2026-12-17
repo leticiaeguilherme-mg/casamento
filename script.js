@@ -462,22 +462,23 @@ const trip = (function () {
           _captcha: "false"
         };
         if (emails.length > 1) body._cc = emails.slice(1).join(",");
-        // O servidor do FormSubmit pode demorar bastante para responder.
-        // O envio segue em segundo plano (keepalive, mesmo se a pessoa fechar a página);
-        // só mostramos erro se ele responder com falha nos primeiros segundos.
-        const send = fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          referrerPolicy: "strict-origin-when-cross-origin",
-          body: JSON.stringify(body)
-        }).then(async (r) => {
+        // Só confirma para o convidado quando o FormSubmit responder que enviou.
+        const slow = setTimeout(() => { msg.textContent = "Ainda enviando, só mais um pouquinho. Não feche esta página."; }, 6000);
+        const ctrl = new AbortController();
+        const limit = setTimeout(() => ctrl.abort(), 120000);
+        try {
+          const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
+            method: "POST",
+            signal: ctrl.signal,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            referrerPolicy: "strict-origin-when-cross-origin",
+            body: JSON.stringify(body)
+          });
           const res = await r.json().catch(() => ({}));
-          if (!r.ok || String(res.success) === "false") throw new Error(res.message || "envio");
-          return true;
-        });
-        send.catch((err) => console.warn("RSVP:", err && err.message));
-        await Promise.race([send, new Promise((ok) => setTimeout(ok, 2500))]);
+          if (!r.ok || String(res.success) !== "true") throw new Error(res.message || "envio");
+        } finally {
+          clearTimeout(slow); clearTimeout(limit);
+        }
       }
       form.reset();
       msg.textContent = data.get("vai") === "sim"
