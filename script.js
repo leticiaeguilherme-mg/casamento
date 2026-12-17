@@ -86,6 +86,7 @@ let introPlayed = false;
 function viewFromHash() {
   const h = location.hash.replace("#", "");
   if (h === "lista") return "presenca";
+  if (h === "beleza") return "guia";
   return VIEWS.includes(h) ? h : "inicio";
 }
 
@@ -122,6 +123,7 @@ function go(name) {
 window.addEventListener("hashchange", () => {
   const h = location.hash.replace("#", "");
   if (h === "lista") { goLista(); return; }
+  if (h === "beleza") { goBeleza(); return; }
   if (VIEWS.includes(h) || h === "") go(viewFromHash());
 });
 
@@ -134,6 +136,17 @@ function goLista() {
   if (current !== "presenca") go("presenca");
   else closeMenu();
   setTimeout(scrollLista, wait + 50);
+}
+
+function openBeleza() {
+  const tab = document.getElementById("tab-btn-beleza");
+  if (tab) { tab.click(); const seg = tab.closest(".seg"); if (seg) window.scrollTo({ top: seg.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+}
+function goBeleza() {
+  const wait = current === "guia" ? 0 : 450;
+  if (current !== "guia") go("guia");
+  else closeMenu();
+  setTimeout(openBeleza, wait + 80);
 }
 
 /* ---------- Navegação ---------- */
@@ -286,12 +299,14 @@ const hero = (function () {
         el.classList.add("is-revealed");
         nav.classList.remove("is-hidden");
         crest.play(false, () => {});
+        document.documentElement.classList.remove("pre-intro");
         return;
       }
       introPlayed = true;
       el.classList.remove("is-revealed");
       nav.classList.add("is-hidden");
       centerCrest();
+      document.documentElement.classList.remove("pre-intro");
       crest.play(true, () => {
         crest.box.classList.remove("is-intro");
         el.classList.add("is-revealed");
@@ -430,7 +445,8 @@ const trip = (function () {
       msg.textContent = "A confirmação abre em breve. Volte aqui mais pertinho da data.";
       return;
     }
-    msg.textContent = "Enviando sua confirmação, isso pode levar alguns segundos...";
+    msg.textContent = "Enviando sua confirmação...";
+    const btn = form.querySelector("[type=submit]"); if (btn) btn.disabled = true;
     try {
       if (CONFIG.rsvpEndpoint) {
         await fetch(CONFIG.rsvpEndpoint, { method: "POST", body: data, mode: "no-cors" });
@@ -446,14 +462,22 @@ const trip = (function () {
           _captcha: "false"
         };
         if (emails.length > 1) body._cc = emails.slice(1).join(",");
-        const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
+        // O servidor do FormSubmit pode demorar bastante para responder.
+        // O envio segue em segundo plano (keepalive, mesmo se a pessoa fechar a página);
+        // só mostramos erro se ele responder com falha nos primeiros segundos.
+        const send = fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emails[0]), {
           method: "POST",
+          keepalive: true,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           referrerPolicy: "strict-origin-when-cross-origin",
           body: JSON.stringify(body)
+        }).then(async (r) => {
+          const res = await r.json().catch(() => ({}));
+          if (!r.ok || String(res.success) === "false") throw new Error(res.message || "envio");
+          return true;
         });
-        const res = await r.json().catch(() => ({}));
-        if (!r.ok || String(res.success) === "false") throw new Error(res.message || "envio");
+        send.catch((err) => console.warn("RSVP:", err && err.message));
+        await Promise.race([send, new Promise((ok) => setTimeout(ok, 2500))]);
       }
       form.reset();
       msg.textContent = data.get("vai") === "sim"
@@ -461,6 +485,8 @@ const trip = (function () {
         : "Recebemos sua resposta. Obrigado pelo carinho.";
     } catch {
       msg.textContent = "Não conseguimos enviar agora. Tente de novo em alguns minutos.";
+    } finally {
+      if (btn) btn.disabled = false;
     }
   });
   const gifts = $("#giftsLink");
@@ -551,6 +577,7 @@ const trip = (function () {
 /* ---------- Início ---------- */
 showView(viewFromHash());
 if (location.hash === "#lista") setTimeout(scrollLista, 400);
+if (location.hash === "#beleza") setTimeout(openBeleza, 400);
 
 
 /* ---------- Fotos do casal: clicar para ampliar ---------- */

@@ -1420,3 +1420,15 @@ footer.footer { background-image: linear-gradient(180deg, rgba(25, 29, 15, .62),
   .seg button { padding: 10px 9px; font-size: 10px !important; letter-spacing: .08em; }
 }
 @media (max-width: 370px) { .seg button { padding: 9px 7px; font-size: 9.5px !important; letter-spacing: .05em; } }
+
+/* Abertura sem "piscar": esconde o topo até a animação começar */
+.pre-intro .hero .h-in, .pre-intro .hero .crest, .pre-intro .nav, .pre-intro .rsvp-fab { opacity: 0 !important; transition: none !important; }
+
+/* Guia com 5 abas: quebra em linhas em telas médias, sem vazar */
+@media (min-width: 721px) and (max-width: 1180px) {
+  .seg--wide { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; border-radius: 26px; }
+  .seg--wide .seg__pill { border-radius: 22px; }
+}
+@media (max-width: 720px) {
+  .seg--wide button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}

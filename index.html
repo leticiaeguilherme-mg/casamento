@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#474329">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="assets/brasao.png">
+<script>(function(){var h=location.hash;if(!h||h==="#inicio"){var d=document.documentElement;d.classList.add("pre-intro");setTimeout(function(){d.classList.remove("pre-intro")},7000);}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
@@ -160,6 +161,7 @@
             <div><dt>Qual é o traje?</dt><dd>Para elas, vestido longo elegante. Para eles, terno e gravata. As noites de junho são frias, então vale levar um agasalho elegante.</dd></div>
             <div><dt>Até quando posso confirmar?</dt><dd>Até 19 de maio de 2027, na página Confirmar presença.</dd></div>
             <div><dt>Onde me hospedar?</dt><dd>Na Vila Galé, onde vai ser a festa. A nossa ideia é que todo mundo fique por lá, e em breve teremos um cupom de desconto para os convidados. Outras opções estão no Guia de viagem.</dd></div>
+            <div><dt>Vai ter salão de beleza no dia?</dt><dd>Sim! Uma equipe de maquiagem e cabelo vai atender no hotel no dia do casamento. Os horários são limitados, então reserve o seu com antecedência. Os detalhes estão no <a href="#beleza">Guia de viagem, em Maquiagem e cabelo</a>.</dd></div>
             <div><dt>Como chegar?</dt><dd>Pelo aeroporto de Confins, a cerca de uma hora e meia de carro até Cachoeira do Campo.</dd></div>
           </dl>
           <a class="more" href="#guia">Ver o guia de viagem</a>
@@ -280,7 +282,6 @@
         <button class="tab is-on" role="tab" aria-selected="true" data-panel="tab-padrinhos" id="tab-btn-padrinhos">Padrinhos</button>
         <button class="tab" role="tab" aria-selected="false" data-panel="tab-pajens" id="tab-btn-pajens">Pajens</button>
         <button class="tab" role="tab" aria-selected="false" data-panel="tab-daminhas" id="tab-btn-daminhas">Daminhas</button>
-        <button class="tab" role="tab" aria-selected="false" data-panel="tab-maquiagem" id="tab-btn-maquiagem">Maquiagem</button>
       </div>
     </div>
   </header>
@@ -389,27 +390,6 @@
     </section>
 
   </div>
-  <!-- Maquiagem -->
-  <div class="manual panel" data-group="manual" id="tab-maquiagem" role="tabpanel" aria-labelledby="tab-btn-maquiagem" hidden>
-    <section class="sec sec--ivory makeup">
-      <div class="wrap">
-        <header class="head rv">
-          <span class="orn" aria-hidden="true"></span>
-          <p class="label">Beleza no grande dia</p>
-          <h2 class="title">Maquiagem</h2>
-        </header>
-        <div class="makeup__card rv" style="--i:1">
-          <p>Teremos uma equipe de maquiagem atendendo no hotel no dia do casamento. Os horários são limitados e cada pessoa reserva o seu diretamente com a equipe.</p>
-          <ol class="makeup__steps">
-            <li><span>Fale com a equipe pelo contato abaixo.</span></li>
-            <li><span>Diga seu nome e que você é convidada do casamento da Letícia e do Guilherme.</span></li>
-            <li><span>Escolha o seu horário. O atendimento acontece no hotel, no sábado, 19 de junho de 2027.</span></li>
-          </ol>
-          <p class="makeup__note" id="makeupContato">Contato da equipe disponível em breve.</p>
-        </div>
-      </div>
-    </section>
-  </div>
 </section>
 
 <!-- ======================= GUIA ======================= -->
@@ -426,6 +406,7 @@
         <button class="tab" role="tab" aria-selected="false" data-panel="g-ficar">Hospedagem</button>
         <button class="tab" role="tab" aria-selected="false" data-panel="g-comer">Restaurantes</button>
         <button class="tab" role="tab" aria-selected="false" data-panel="g-fazer">Passeios</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="g-beleza" id="tab-btn-beleza">Maquiagem e cabelo</button>
       </div>
     </div>
   </header>
@@ -638,6 +619,28 @@
           </li>
         </ul>
         <p class="credits">Fotos: Diário do Comércio, The Hotel Guru, Mala de Aventuras, Melhores Destinos, Dicas de Viagem e Eating the World.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Maquiagem e cabelo -->
+  <div class="panel" data-group="guia" id="g-beleza" role="tabpanel" aria-labelledby="tab-btn-beleza" hidden>
+    <section class="sec sec--ivory makeup">
+      <div class="wrap">
+        <header class="head rv">
+          <span class="orn" aria-hidden="true"></span>
+          <p class="label">Beleza no grande dia</p>
+          <h2 class="title">Maquiagem e cabelo</h2>
+        </header>
+        <div class="makeup__card rv" style="--i:1">
+          <p>No dia do casamento, uma equipe de maquiagem e cabelo vai atender no hotel. Os horários são limitados e cada pessoa reserva o seu diretamente com a equipe.</p>
+          <ol class="makeup__steps">
+            <li><span>Fale com a equipe pelo contato abaixo.</span></li>
+            <li><span>Diga seu nome e que você é convidada do casamento da Letícia e do Guilherme.</span></li>
+            <li><span>Escolha o seu horário. O atendimento acontece no hotel, no sábado, 19 de junho de 2027.</span></li>
+          </ol>
+          <p class="makeup__note" id="makeupContato">Contato da equipe disponível em breve.</p>
+        </div>
       </div>
     </section>
   </div>
